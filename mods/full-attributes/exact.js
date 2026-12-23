@@ -60,6 +60,17 @@ const WW_EXACT_HIDDEN = [
   { id: "volatility", label: "Volatility", hint: "How strongly her self-concept swings. The game rolls 0.1–0.85.", min: 0, max: 1, step: 0.01, def: 0.4, digits: 2 },
   { id: "raising", label: "Strict raising", hint: "How strictly she was raised: -1 loose to 1 strict.", min: -1, max: 1, step: 0.05, def: 0, digits: 2 }
 ];
+const WW_EXACT_STATS = [
+  { id: "energy", label: "Energy", hint: "Her energy at the start of day one.", def: 100 },
+  { id: "mood", label: "Mood", hint: "Her mood at the start of day one.", def: 75 },
+  { id: "arousal", label: "Arousal", hint: "Her arousal at the start of day one.", def: 0 },
+  { id: "trust", label: "Trust in you", hint: "How much she trusts you at the start. The game starts her at 50.", def: 50 },
+  { id: "annoyance", label: "Annoyance", hint: "How annoyed she is with you at the start. The game starts her at 0.", def: 0 }
+];
+const WW_EXACT_SKILLS = [
+  { id: "cooking", label: "Cooking", hint: "Her cooking skill at the start. The game normally raises it with her Deftness.", def: 50 },
+  { id: "serving", label: "Serving", hint: "Her serving skill at the start. The game normally raises it with her Charm.", def: 50 }
+];
 function wwExactClamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
 function wwExactIsNum(value) { return typeof value === "number" && isFinite(value); }
 function wwExactApply(exact, gen) {
@@ -111,6 +122,34 @@ function wwExactApply(exact, gen) {
   }
   return out;
 }
+function wwExactStatValue(exact, key) {
+  const stats = exact && exact.stats && typeof exact.stats === "object" ? exact.stats : null;
+  const v = stats ? stats[key] : void 0;
+  return wwExactIsNum(v) ? Math.round(wwExactClamp(v, 0, 100)) : void 0;
+}
+function wwExactStat(exact, key, fallback) {
+  const v = wwExactStatValue(exact, key);
+  return v === void 0 ? fallback : v;
+}
+function wwExactStats(exact) {
+  const out = {...Bct};
+  for (const key of ["energy", "mood", "arousal"]) {
+    const v = wwExactStatValue(exact, key);
+    if (v !== void 0) out[key] = v;
+  }
+  return out;
+}
+function wwExactSkills(exact, base) {
+  const out = {...base};
+  const skills = exact && exact.skills && typeof exact.skills === "object" ? exact.skills : null;
+  if (skills) {
+    for (const s of WW_EXACT_SKILLS) {
+      const v = skills[s.id];
+      if (wwExactIsNum(v)) out[s.id] = Math.round(wwExactClamp(v, 0, 100));
+    }
+  }
+  return out;
+}
 function WWExactRow(props) {
   const on = typeof props.value === "number";
   return u.jsxs("div", { className: "flex items-center gap-2", children: [
@@ -129,11 +168,13 @@ function WWExactPanel(props) {
   const attrs = ex.attributes && typeof ex.attributes === "object" ? ex.attributes : {};
   const affs = ex.affinities && typeof ex.affinities === "object" ? ex.affinities : {};
   const hid = ex.hidden && typeof ex.hidden === "object" ? ex.hidden : {};
+  const stats = ex.stats && typeof ex.stats === "object" ? ex.stats : {};
+  const skills = ex.skills && typeof ex.skills === "object" ? ex.skills : {};
   const manualCurrents = Array.isArray(ex.latentTraits);
   const currents = manualCurrents ? ex.latentTraits : [];
   const update = patch => {
     const next = {...ex, ...patch};
-    for (const k of ["attributes", "affinities", "hidden"]) {
+    for (const k of ["attributes", "affinities", "stats", "skills", "hidden"]) {
       const v = next[k];
       if (v === void 0 || (v && typeof v === "object" && Object.keys(v).length === 0)) delete next[k];
     }
@@ -143,19 +184,22 @@ function WWExactPanel(props) {
   const setAttr = (id, value) => { const next = {...attrs}; if (value === void 0) delete next[id]; else next[id] = value; update({ attributes: next }); };
   const setAff = (id, value) => { const next = {...affs}; if (value === void 0) delete next[id]; else next[id] = value; update({ affinities: next }); };
   const setHid = (id, value) => { const next = {...hid}; if (value === void 0) delete next[id]; else next[id] = value; update({ hidden: next }); };
+  const setStat = (id, value) => { const next = {...stats}; if (value === void 0) delete next[id]; else next[id] = value; update({ stats: next }); };
+  const setSkill = (id, value) => { const next = {...skills}; if (value === void 0) delete next[id]; else next[id] = value; update({ skills: next }); };
   const toggleCurrent = id => { const next = [...currents]; const i = next.indexOf(id); if (i >= 0) next.splice(i, 1); else next.push(id); update({ latentTraits: next }); };
   const setManualCurrents = on => update({ latentTraits: on ? [] : void 0 });
   const attrCount = Object.keys(attrs).length;
   const affCount = Object.keys(affs).length;
   const hidCount = Object.keys(hid).length;
-  const setCount = attrCount + affCount + hidCount + (manualCurrents ? 1 : 0);
+  const readyCount = Object.keys(stats).length + Object.keys(skills).length;
+  const setCount = attrCount + affCount + readyCount + hidCount + (manualCurrents ? 1 : 0);
   const fmt0 = v => String(Math.round(v));
   const fmtSigned = v => (v > 0 ? "+" : "") + Number(v).toFixed(1);
   const fmt2 = v => Number(v).toFixed(2);
   const summaryClass = "text-xs uppercase tracking-wide text-stone-500 cursor-pointer select-none";
   const countText = (n, total, allAuto) => u.jsx("span", { className: "text-stone-600 normal-case", children: n > 0 ? n + " of " + total + " set by hand" : allAuto });
   return u.jsxs("div", { className: "space-y-2", children: [
-    u.jsx("p", { className: "text-xs text-stone-500 italic", children: "Set any attribute, taste or hidden number by hand. Anything left on Auto still rolls like before. Values set here win over the bands, picks, Surprise and currents above." }),
+    u.jsx("p", { className: "text-xs text-stone-500 italic", children: "Set any attribute, taste, starting stat or hidden number by hand. Anything left on Auto still rolls like before. Values set here win over her bands, \"What is she like?\" picks, Surprise and currents." }),
     setCount > 0 && u.jsx("div", { className: "flex justify-end", children: u.jsx("button", { type: "button", onClick: () => props.onChange(void 0), className: "px-2 py-0.5 text-xs rounded bg-stone-700 hover:bg-stone-600 text-stone-300 transition-colors", children: "Reset all to Auto" }) }),
     u.jsxs("details", { className: "border-t border-stone-700 pt-2", children: [
       u.jsx("summary", { className: summaryClass, children: ["Attributes ", countText(attrCount, 14, "14 · all Auto")] }),
@@ -165,6 +209,12 @@ function WWExactPanel(props) {
       u.jsx("summary", { className: summaryClass, children: ["Affinities — what she likes ", countText(affCount, 12, "12 · all Auto")] }),
       u.jsx("p", { className: "text-[11px] text-stone-500 italic pt-1", children: "-2 averse · 0 neutral · +2 loves it" }),
       u.jsx("div", { className: "space-y-1 pt-1", children: WW_EXACT_AFFS.map(a => u.jsx(WWExactRow, { label: a.label, hint: a.hint, value: affs[a.id], min: -2, max: 2, step: 0.1, def: 0, format: fmtSigned, onChange: v => setAff(a.id, v) }, a.id)) })
+    ] }),
+    u.jsxs("details", { className: "border-t border-stone-700 pt-2", children: [
+      u.jsx("summary", { className: summaryClass, children: ["Starting stats & skills ", countText(readyCount, 7, "7 · all Auto")] }),
+      u.jsx("p", { className: "text-[11px] text-stone-500 italic pt-1", children: "How she starts on day one: energy, mood, arousal, trust in you, annoyance, cooking and serving." }),
+      u.jsx("div", { className: "space-y-1 pt-1", children: WW_EXACT_STATS.map(s => u.jsx(WWExactRow, { label: s.label, hint: s.hint, value: stats[s.id], min: 0, max: 100, step: 1, def: s.def, format: fmt0, onChange: v => setStat(s.id, v) }, s.id)) }),
+      u.jsx("div", { className: "space-y-1 pt-1", children: WW_EXACT_SKILLS.map(s => u.jsx(WWExactRow, { label: s.label, hint: s.hint, value: skills[s.id], min: 0, max: 100, step: 1, def: s.def, format: fmt0, onChange: v => setSkill(s.id, v) }, s.id)) })
     ] }),
     u.jsxs("details", { className: "border-t border-stone-700 pt-2", children: [
       u.jsx("summary", { className: summaryClass, children: ["Hidden numbers ", countText(hidCount, 8, "8 · all Auto")] }),
