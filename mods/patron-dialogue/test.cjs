@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
-for (const file of ["index.html","wayward-2026-12-21.html"]) {
+for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  const page=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));

@@ -36,7 +36,7 @@ def patch(data):
 
 
 if __name__ == '__main__':
-    builds = [ROOT / name for name in ('index.html', 'wayward-2026-12-21.html')]
+    builds = [ROOT / name for name in ('index.html', 'wayward-2026-12-21.html', 'site/index.html')]
     outputs = [patch(path.read_bytes()) for path in builds]
     for path, output in zip(builds, outputs):
         if path.read_bytes() != output:
