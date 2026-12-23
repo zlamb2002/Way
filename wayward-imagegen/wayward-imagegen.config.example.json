@@ -1,0 +1,31 @@
+{
+  "_comment": "Copy to wayward-imagegen.config.json to use. Command-line flags and environment variables both win over this file.",
+
+  "port": 8189,
+  "host": "127.0.0.1",
+
+  "imagesDir": "images",
+  "comfyUrl": "http://127.0.0.1:8188",
+
+  "_checkpoint_note": "The shipped art was made with these. Anything else works but will not match the pictures you already have.",
+  "checkpoint": "waiIllustriousSDXL_v170.safetensors",
+  "lora": "sdxl_lightning_8step_lora.safetensors",
+  "loraStrength": 1,
+  "steps": 9,
+  "cfg": 1.5,
+  "sampler": "euler_ancestral",
+  "scheduler": "simple",
+  "clipSkip": -2,
+
+  "_limits_note": "Bounds on what a runaway or hostile caller can do. maxDiskGb 0 means no ceiling.",
+  "maxDiskGb": 0,
+  "maxQueued": 64,
+  "maxImagesPerHour": 400,
+  "allowDelete": false,
+
+  "_workflows_note": "A folder of your own ComfyUI workflows in API format, <id>.json each. See the README, Your own workflows.",
+  "workflowsDir": "workflows",
+
+  "_wan_note": "Set this to an image-to-video workflow exported from ComfyUI in API format to enable video.",
+  "wanWorkflowPath": ""
+}
