@@ -117,3 +117,25 @@ function patronMorning(state, last) {
   ];
   return j(state, w(state).name + " turns to you. " + options[(last.tauntNumber-1)%options.length], "morning_after_reflection");
 }
+
+// Wayward uses > 0.3 for the dominant side of the builder's control axis.
+// Keep this independent of the dialogue setting and reevaluate on each choice.
+function independentWife(state, id = state.primaryCharacterId) {
+  const person = state.characters[id];
+  return !!person && (person.latentTraits?.includes("latent_dominant") ||
+    person.affinities?.dominance > 0.3) && fo(state, id) === "spouse";
+}
+
+// Use the native "let_handle" resolution so her stats determine whether
+// she plays along, deflects, or leaves. This never supplies encouragement.
+function resolveOwnFlirt(state, event) {
+  const seen = j({...state, pendingEvent:event, eventsTonight:state.eventsTonight+1}, event.text);
+  return mYe(seen, "let_handle");
+}
+
+function independentFlirtLine(state, event, outcome) {
+  const name = w(state).name, guest = event.customerName;
+  if (outcome === "warm") return name + ' draws up a chair. “Keep talking, ' + guest + '. I’ll tell you when I’ve heard enough.”';
+  if (outcome === "laughed_off") return name + ' laughs. “That was your best line, ' + guest + '? Try again when you’ve thought of a better one.”';
+  return name + ' cuts ' + guest + ' short. “I’m not interested.” She goes back to work.';
+}

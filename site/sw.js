@@ -3,7 +3,7 @@
    Only same-origin requests are cached here. Pictures come from the game's
    image host and stay in the browser's normal HTTP cache. */
 
-const VERSION = "wayward-v2026-12-21-2";
+const VERSION = "wayward-v2026-12-21-3";
 const SHELL = [
   "./",
   "./index.html",

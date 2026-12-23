@@ -5,6 +5,43 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    # Use the engine's own autonomous branches. A husband's "yes" would
+    # bypass her refusal check on private invitations and affect later stats.
+    ('function uV(e){if(Tt(e)>0)', 'function uV(e){if(independentWife(e))return!1;if(Tt(e)>0)'),
+    ('function LL(e,t){var i;', 'function LL(e,t){if(independentWife(e))return{addressee:"her",chance:0,reasons:[]};var i;'),
+    ('function dGt(e,t,n){if(!zt', 'function dGt(e,t,n){if(independentWife(e)||!zt'),
+    ('function C3t(e){return R3t(e)', 'function C3t(e){return !independentWife(e)&&R3t(e)'),
+    ('zt(a,xe,at(a))?`${i} glances at you, then lets',
+     'zt(a,xe,at(a))&&independentWife(a)?`${i} takes ${l} by the hand. "Mind the bar," she tells you, leading the way ${Kh(a,p)}${b}.`:zt(a,xe,at(a))?`${i} glances at you, then lets'),
+    # Ordinary flirting no longer opens a decision for the player.
+    ('function mWe(e){return Y(w(e))', 'function mWe(e){return !independentWife(e)&&Y(w(e))'),
+    ('if(o=r.state,r.event){const a=r.event.type==="patron_offer"',
+     'if(o=r.state,r.event){if(r.event.type==="flirt"&&independentWife(o))return resolveOwnFlirt(o,r.event);const a=r.event.type==="patron_offer"'),
+    ('case"flirt":return Shn(t,n,o,e);',
+     'case"flirt":{const result=Shn(t,n,o,e);return n==="let_handle"&&independentWife(e)?{...result,logText:independentFlirtLine(e,t,fWe(n,o))}:result}'),
+    # No approval-seeking prompts, including the visit follow-up.
+    ('return!!n&&!n.guidanceAsked', 'return !independentWife(e)&&!!n&&!n.guidanceAsked'),
+    ('pendingPrompt:n&&!FZ(a,r.slot)?{kind:"patron_guidance"',
+     'pendingPrompt:n&&!independentWife(e)&&!FZ(a,r.slot)?{kind:"patron_guidance"'),
+    ('return(((t=w(e).propositionPressure)==null?void 0:t.tempted)',
+     'return !independentWife(e)&&(((t=w(e).propositionPressure)==null?void 0:t.tempted)'),
+    ('h=r.husbandPresent?6*s*c:0', 'h=r.husbandPresent&&!independentWife(e,a)?6*s*c:0'),
+    ('if(O!==0&&e.add("his bed","trust",O),Eo(t))', 'if(O!==0&&e.add("his bed","trust",O),Eo(t)&&!independentWife(t,n.id))'),
+    ('if(o.kind==="paid_offer"&&s.willingnessType!=="sex"){const D=tr(t,', 'if(o.kind==="paid_offer"&&!independentWife(t,n.id)&&s.willingnessType!=="sex"){const D=tr(t,'),
+    # Ignore both positive and negative signals. Keep her own preferences.
+    ('function qA(e,t,n){const o=', 'function qA(e,t,n){if(independentWife(e))return 0;const o='),
+    ('function g3(e,t){return xlt(t)*Ps(e)}',
+     'function g3(e,t){return independentWife(e,t.id)?0:xlt(t)*Ps(e)}'),
+    ('function qtn(e,t,n,o,s){if(o.kind===',
+     'function qtn(e,t,n,o,s){if(independentWife(t,n.id))return;if(o.kind==='),
+    ('function Rd(e,t,n){if(RH(e,t))', 'function Rd(e,t,n){if(independentWife(e))return!1;if(RH(e,t))'),
+    ('function lge(e,t,n){var b;const o=n.characterId',
+     'function lge(e,t,n){var b;if(n.husbandEncouraged&&(n.kind==="patron_request"||n.kind==="paid_offer")&&independentWife(e,n.characterId))n={...n,husbandEncouraged:!1};const o=n.characterId'),
+    ('C=F*J*te*V*Ps(t);', 'C=independentWife(t,n.id)?0:F*J*te*V*Ps(t);'),
+    ('function qz(e,t,n){if(ki(w(e))', 'function qz(e,t,n){if(independentWife(e,t.characterId)||ki(w(e))'),
+    ('function eP(e,t){if(e.pendingEvent', 'function eP(e,t){if(independentWife(e)||e.pendingEvent'),
+    ('h=Ps(e)<gf?an(e,n?a4e:itn,', 'h=independentWife(e)?"“I heard you. I’ll make my own decisions.”":Ps(e)<gf?an(e,n?a4e:itn,'),
+    ('A wife or a lover gives you all of it.', 'A dominant wife makes her own decisions with patrons. Other wives and lovers give you all of it.'),
     ('sfwMode:!1,lookAheadPictures:', 'sfwMode:!1,patronTone:"commanding",lookAheadPictures:'),
     ('sfwMode:c.target.checked})})]}),', 'sfwMode:c.target.checked})})]}),patronToneControl(t),'),
     ('n!=null&&n.suppressReactionWindow||(U=eP(U)),',

@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -23,6 +23,40 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    const patron={...Ku(state.slot,[],[],state.tavernReputation,state),name:"Robin",status:"drinking"};
    state=Zi(state,patron,"taproom");
    const encounter=or({characterId:id,customerId:patron.id,customerName:patron.name,contact:{minutesAtAct:3,pleasure:{[patron.id]:40,[id]:50}},activity:"conversation",ticksElapsed:4,elenaComfort:80,patronBoldness:30,patronCharm:50,playerEncouragements:0,startedAtSlot:state.slot-4,stalled:0,playerEngaged:false,pressureLevel:0},"intimate");
+   const {independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je}=window.test;
+   const withTraits=(dominance,latentTraits=[])=>({
+     ...state,eventsTonight:0,activeScene:{...state.activeScene,patron:encounter},
+     characters:{...state.characters,[id]:{...w(state),latentTraits,
+       affinities:{...w(state).affinities,dominance},
+       attributes:{...w(state).attributes,caution:100}}}
+   });
+   const standard=withTraits(0.3);
+   check(!independentWife(standard)&&uV(standard),"standard wife still consults");
+   const invite={room:"back_room",by:"him"};
+   check(CN(standard,invite).event?.choices.some(c=>c.label.includes('Your call')),"ordinary room prompt");
+   for(const own of [withTraits(0.31),withTraits(0,["latent_dominant"])]) {
+     check(independentWife(own)&&!uV(own)&&!C3t(own),"independent attribute");
+     check(!kte(own,encounter,"touch_over_clothes"),"no permission pause");
+     check(LL(own,patron).addressee==="her","direct offers");
+     const answer=CN(own,invite);
+     check(!answer.event&&!answer.state.activeScene?.patron?.privateAsk,"resolved room invitation");
+     const slot={state:{...own,activeScene:{}}};
+     const flirt=Thn(slot,patron.id,patron.name);
+     const after=resolveOwnFlirt(slot.state,flirt);
+     check(!after.pendingEvent&&after.eventsTonight===1&&after.log.length>=2,"autonomous flirt");
+     for(const act of ["touch_over_clothes","kiss_real","sex_vaginal"]) {
+       const request={kind:"patron_request",activeCustomerId:patron.id,husbandPresent:true,comfortWithPatron:50};
+       const baseline=Je(own,act,request);
+       for(const side of ["encouragement","restriction"]) {
+         const changed={...own,characters:{...own.characters,[id]:{...w(own),
+           latitude:{...w(own).latitude,byCategory:{[act]:{[side]:100,[side+"Clarity"]:100}}}}}};
+         check(!Rd(changed,act,patron.id),"no assumed permission");
+         qtn({add(){throw Error("husband influence")}},changed,w(changed),request,act);
+         const scored=Je(changed,act,{...request,husbandEncouraged:side==="encouragement"});
+         check(scored.score===baseline.score,act+" "+side+" score "+baseline.score+" vs "+scored.score);
+       }
+     }
+   }
    const run=(overrides={},reason="patron_satisfied",opts={})=>Bt({...state,activeScene:{...state.activeScene,patron:{...encounter,...overrides}}},reason,opts);
    const res=run(),wife=w(res);
    const away = patronTaunt(is(res,xe,"kitchen"),encounter,patron,"taproom");
