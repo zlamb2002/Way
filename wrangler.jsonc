@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker config for the Wayward website.
+  // wrangler deploy uploads only the files in ./site (25 files), not the 26,018 pictures.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "way",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./site"
+  }
+}
