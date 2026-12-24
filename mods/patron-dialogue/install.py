@@ -5,6 +5,23 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('s=$In(s,t,o),w(s).sceneOverride', 's=wifeCallsAcrossBar($In(s,t,o),t),w(s).sceneOverride'),
+    # Native menus, actions, saved refusal panels and work orders.
+    ('function Vge(e,t){if(!Ycn())', 'function Vge(e,t){t=wifeChoices(e,t);if(!Ycn())'),
+    ('s=ax(o),r=zcn(o,t);return{...o,pendingEvent:',
+     's=ax(o),r=zcn(o,t);if(wifeHasFloor(o)&&!t.barOrderAnswered&&at(o)==="taproom"&&'
+     '(P(t)==="intimate"||mt(P(t)))&&wifeAuthority(_e(o)).firm)return wifeResponds(o);return{...o,pendingEvent:'),
+    ('function hWe(e,t){var Ie,ge,Ne,ye;', 'function hWe(e,t){var Ie,ge,Ne,ye;if(husbandObjections.has(t)&&wifeHasFloor(e))return wifeResponds(e);'),
+    ('if(e.pendingEvent.type==="patron_interrupt_refused"){const l=',
+     'if(e.pendingEvent.type==="patron_interrupt_refused"){if(e.pendingEvent.barOrder)return answerWifeOrder(e,t);'
+     'if(t==="force_intervene"&&wifeHasFloor(e))return wifeResponds(e);const l='),
+    ('const o=_h(e,t);if(o)return Nje(e,o);',
+     'if(n?.customerId===t&&wifeHasFloor(e))return wifeResponds(e);const o=_h(e,t);if(o)return Nje(e,o);'),
+    ('function Nje(e,t){var y;const n=Y0(e,t);',
+     'function Nje(e,t){var y;const n=Y0(e,t);if(n?.customerId&&n.customerId===K(e)?.customerId&&wifeHasFloor(e))return wifeResponds(e);'),
+    ('function hne(e,t){const n=Ur(e);',
+     'function hne(e,t){const n=Ur(e);if(n&&at(e)==="back_room"&&t!=="back_interrupt_wait"&&wifeHasFloor(e))'
+     'return{state:e,outcome:{...St(),response:"neutral",logText:_e(e).name+\' calls out, “I’ll be back when I’m ready.”\'}};'),
     # Use the engine's own autonomous branches. A husband's "yes" would
     # bypass her refusal check on private invitations and affect later stats.
     ('function uV(e){if(Tt(e)>0)', 'function uV(e){if(independentWife(e))return!1;if(Tt(e)>0)'),
@@ -53,7 +70,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + (HERE / 'dialogue.js').read_bytes() + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

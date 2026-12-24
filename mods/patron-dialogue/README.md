@@ -11,3 +11,11 @@ Edit `dialogue.js`, then run `python3 mods/patron-dialogue/install.py` from the 
 A spouse with the latent dominant trait or a dominance affinity above 0.3 decides how to respond to patrons herself. The game checks her current traits each time, independently of the taunt setting. She can turn down an invitation. Her own preferences, her comfort with the guest, and the presence of other patrons still matter. The husband’s encouragement and restrictions no longer count toward her decision. Her answers do not count as the husband giving permission.
 
 This applies to new decisions in existing saves. Resolve any prompt already open when you saved. Other relationships and wives below the threshold without the trait retain their usual prompts.
+
+## Authority during tavern service
+
+A dominant spouse can decline an interruption. The usual patron panel gives the player an objection instead of a veto. The response uses the native refusal event and cannot be forced through by sending her on an errand or ejecting her current guest. This only applies while she is comfortable in an ordinary patron interaction. Rescue, pressure, distress, and refusal conditions keep the original paths. Each participant can still decide to stop.
+
+She can ask the player to clean the taproom, or to give her space when there is no cleaning to do. Complying raises trust and mood by one, lowers resentment by one and nudges her control affinity through the normal growth function. Cleaning uses the normal timed job. Disagreeing lowers mood by two and increases resentment by one or two. Ignoring her costs one mood and adds one resentment. Neither forces the meeting to end.
+
+The wife remembers the last reply, patron, day, and consecutive agreements in her relationship state. Confidence, control and repeated compliance make her firmer. Openness and loyalty affect whether she speaks publicly. Firm spouses may initiate an order once per shift while the player works the floor. Answering a second time during the same meeting cannot change stats again. The taunt setting controls wording independently of her decisions.

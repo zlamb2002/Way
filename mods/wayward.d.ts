@@ -699,6 +699,7 @@ export interface AlertHistoryEntry {
 	resolvedChoiceId?: string;
 }
 export interface PendingEvent {
+	barOrder?: "clean" | "space";
 	type: CustomerEventType | "wife_conversation" | "sex_scene" | "patron_interaction" | "elena_ask" | "situation_step" | "confrontation" | "outfit_reaction" | "back_room_interrupt" | "dishevelment" | "collector_visit" | "collector_briefing" | "patron_interrupt_refused" | "alert" | "leaving_confrontation" | "family_visit_moment" | "house_word_question" | "wife_walks_in" | "wife_hears" | "go_out" | "house_talk" | "who_goes";
 	alert?: Alert;
 	characterId?: CharacterId;
@@ -1258,6 +1259,7 @@ export interface WifeLatitude {
 	marital?: Record<string, LatitudeRead>;
 }
 export interface WifeRelationship {
+	readonly barOrders?: { last: "obey" | "ignore" | "object"; streak: number; patron: string; day: number };
 	readonly trust: number;
 	answers?: AnswersByAsker;
 	readonly tabooWarming?: number;
@@ -2474,6 +2476,7 @@ export interface ActiveBathhouseActivity {
 export type StageEntryWay = "ladder" | "self" | "lunge" | "override" | "opportunism" | "pretext" | "ask" | "act" | "handoff" | "road";
 export type LateralActKind = "cunnilingus" | "self_stroke";
 export interface ActivePatronInteraction {
+	barOrderAnswered?: boolean;
 	kind?: "patron_led" | "solo" | "husband_led";
 	characterId: CharacterId;
 	customerId: string;

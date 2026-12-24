@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -55,6 +55,49 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
          const scored=Je(changed,act,{...request,husbandEncouraged:side==="encouragement"});
          check(scored.score===baseline.score,act+" "+side+" score "+baseline.score+" vs "+scored.score);
        }
+     }
+   }
+   const {wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk}=test;
+   const active={...withTraits(0.95),tavernCleanliness:55};
+   check(wifeHasFloor(active)&&!wifeHasFloor(standard),"dominance threshold");
+   check(!wifeHasFloor({...active,rescuePending:{patronId:patron.id}}),"rescue");
+   for (const danger of [{wasPressuredIntoStage:true},{pressureLevel:40},{elenaComfort:10}]) {
+     const risk={...active,activeScene:{patron:{...encounter,...danger}}};
+     check(!wifeHasFloor(risk),"pressure");
+   }
+   const shift=test.wifeCallsAcrossBar(active,{type:"wait"});
+   check(shift.pendingEvent?.barOrder==="clean","wife speaks first");
+   check(test.wifeCallsAcrossBar(shift,{type:"wait"})===shift,"existing panel");
+   check(test.wifeCallsAcrossBar(standard,{type:"wait"})===standard,"ordinary behavior");
+   const quiet={...active,tavernCleanliness:100};
+   check(hWe(quiet,"stop").pendingEvent.barOrder==="space","clean room fallback");
+   const menu=ax(active);
+   check(!menu.choices.some(c=>["tell_no","pull_away","stop"].includes(c.id)),"menu");
+   check(Ote(active).pendingEvent?.barOrder==="clean","spontaneous order");
+   for(const choice of ["step_in","pull_away","stop","send_errand","tell_no"]){
+     const refused=hWe(active,choice);
+     check(K(refused)&&refused.pendingEvent?.barOrder==="clean",choice);
+   }
+   check(K(aH(active,patron.id)),"ejection");
+   const order=Uk(active,{type:"patron_interaction_choice",choiceId:"step_in"});
+   check(order.pendingEvent?.barOrder==="clean","dispatch step");
+   for(const answer of ["obey","ignore","object"]){
+     const out=mYe(order,"bar_"+answer);
+     const memory=w(out).relationship.barOrders;
+     check(memory?.last===answer&&K(out)?.barOrderAnswered,"resolve "+answer);
+     check(Ji(out)===(answer==="obey"?"clean_taproom":Ji(active)),"work "+answer);
+     check(!hWe(out,"stop").pendingEvent,"no repeat");
+     if(answer==="obey") {
+       const worked=Uk(order,{type:"resolve_event",choiceId:"bar_obey"});
+       check(worked.slot>order.slot&&w(worked).relationship.barOrders.streak===1,"work advances time");
+       check(w(out).affinities.dominance>0.95,"growth");
+       __ww.setState({state:out});
+       __ww.getState().saveToSlot(1);
+       check(__ww.getState().loadFromSlot(1)&&w(__ww.getState().state).relationship.barOrders.streak===1,"save memory");
+     }
+     if(answer==="object"){
+       const again={...active,characters:out.characters};
+       check(Ote(again).pendingEvent.text.includes("argument"),"remember objection");
      }
    }
    const run=(overrides={},reason="patron_satisfied",opts={})=>Bt({...state,activeScene:{...state.activeScene,patron:{...encounter,...overrides}}},reason,opts);
