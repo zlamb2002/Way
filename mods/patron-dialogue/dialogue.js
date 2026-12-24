@@ -5,13 +5,13 @@ function patronTone() {
 }
 
 function patronToneControl(settings) {
-  return u.jsxs("label", {
+  return u.jsxs(u.Fragment,{children:[u.jsx(SizeControl,{settings}),u.jsxs("label", {
     className: "flex flex-wrap items-center justify-between gap-3",
     children: [
       u.jsxs("span", {className:"flex-1 min-w-40", children:[
         "Wife’s taunts",
         u.jsx("span", {className:"block text-xs text-stone-500",
-          children:"How she talks to you after you watch her with a patron. Off restores the original dialogue."})
+          children:"Controls her remarks at the bar and in private. Off silences taunts without changing her preferences."})
       ]}),
       u.jsx("select", {
         className:"bg-stone-900 text-amber-200 border border-stone-600 rounded px-2 py-2",
@@ -21,11 +21,13 @@ function patronToneControl(settings) {
           u.jsx("option", {value, children:value[0].toUpperCase()+value.slice(1)}, value))
       })
     ]
-  });
+  })]});
 }
 
 // Keep a per-wife rotation without drawing from the simulation's RNG.
 function patronTaunt(state, encounter, patron, location) {
+  const before = state;
+  state = rememberSize(state,encounter,patron);
   const tone = patronTone(), wife = w(state), last = wife.lastPatronContext;
   if (tone === "off" || !last?.playerWitnessed || sw(state) !== "spouse" ||
       last.createdAtSlot !== state.slot || last.patronName !== encounter.customerName ||
@@ -90,7 +92,9 @@ function patronTaunt(state, encounter, patron, location) {
   if (signature && tone === "commanding") lines.watched.unshift(signature);
   const index = wife.lastTauntCategory === category ? (wife.lastTauntIndex ?? 0)+1 : count;
   const lead = [" holds your gaze. ", " beckons you closer. ", " gives you a slow smile. ", " lowers her voice. "];
-  const text = name + lead[count % lead.length] + lines[category][index % lines[category].length];
+  const comparison = before !== state && npcSize(patron) >= 3 && prefersLarger(state,state.primaryCharacterId)
+    ? sizeRemark(state,guest) : "";
+  const text = name + lead[count % lead.length] + (comparison || lines[category][index % lines[category].length]);
   const next = W(state, current => ({
     ...current, patronTauntCount:count+1, lastTauntPatron:guest,
     lastTauntCategory:category, lastTauntIndex:index,

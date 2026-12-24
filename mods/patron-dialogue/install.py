@@ -5,6 +5,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('player:{stats:{...TIn},fatigue:0', 'player:{penisSize:dt.getState().playerSize??2,stats:{...TIn},fatigue:0'),
+    ('function NOe(e,t){const n=S$t(e,t);','function NOe(e,t){e={...e,penisSize:npcSize(e)};const n=S$t(e,t);'),
+    ('function Zi(e,t,n){const o={...e,customers:', 'function Zi(e,t,n){if(t.kinPersonId)t={...t,penisSize:npcSize({...t,penisSize:null})};const o={...e,customers:'),
+    ('ceiling:100}),v=S.climaxed,T=S.next;let x=', 'ceiling:100}),limited=sizeLimited(e,r),v=S.climaxed&&!limited,T=limited?Math.min(95,S.next):S.next;let x='),
+    ('y&&(I=j(I,y)),v&&(I=aVt', 'y&&(I=j(I,y)),limited&&S.next>=95&&(I=sizeFeedback(I,x),x=Oe(I)),v&&(I=aVt'),
     ('s=$In(s,t,o),w(s).sceneOverride', 's=wifeCallsAcrossBar($In(s,t,o),t),w(s).sceneOverride'),
     # Native menus, actions, saved refusal panels and work orders.
     ('function Vge(e,t){if(!Ycn())', 'function Vge(e,t){t=wifeChoices(e,t);if(!Ycn())'),
@@ -70,7 +75,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

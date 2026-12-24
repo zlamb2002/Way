@@ -1259,6 +1259,7 @@ export interface WifeLatitude {
 	marital?: Record<string, LatitudeRead>;
 }
 export interface WifeRelationship {
+	readonly recentSizes?: readonly number[];
 	readonly barOrders?: { last: "obey" | "ignore" | "object"; streak: number; patron: string; day: number };
 	readonly trust: number;
 	answers?: AnswersByAsker;
@@ -1397,6 +1398,7 @@ export interface PlayerMagic {
 	};
 }
 export interface Player {
+	penisSize?: 0 | 1 | 2 | 3 | 4;
 	stats: CharacterStats;
 	age?: number;
 	prefs?: Preferences;
@@ -2723,6 +2725,7 @@ export interface CustomerFlirts {
 }
 export type WomanPatronKind = "local_wife" | "widow" | "traveller" | "adventurer";
 export interface Customer {
+	penisSize?: 0 | 1 | 2 | 3 | 4 | null;
 	id: string;
 	name: string;
 	sex?: "f" | "m";

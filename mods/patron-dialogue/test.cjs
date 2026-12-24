@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -109,6 +109,42 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    const ended=run(or(encounter,'sex_patron'),'patron_climax');
    check(w(ended).lastTauntCategory==="watched","watched "+JSON.stringify(w(ended).lastPatronContext));
    check(ended.pendingEvent.text.includes("holds your gaze"),"panel");
+   const {npcSize,rememberSize,prefersLarger,sizeLimited,$Le}=test;
+   check(s.player.penisSize===2,"average default");
+   const fresh=Ku(state.slot,[],[],state.tavernReputation,state);
+   check(fresh.penisSize===npcSize({name:fresh.name}) &&
+     test.G0({...fresh,visitCount:1},state.slot,state).penisSize===fresh.penisSize,"returning patron");
+   check(npcSize({sex:"f"})===null && npcSize({kinFemale:true})===null &&
+     npcSize({generatedArchetype:{imageBase:"futanari, large penis"}})===3,"anatomy");
+   const large={...patron,penisSize:4};
+   const sex=or(encounter,"sex_patron");
+   let history={...active,player:{...active.player,penisSize:0},customers:[large]};
+   const visit=(base,guest=large,extra={})=>Bt({...base,customers:[guest],pendingEvent:null,
+     activeScene:{patron:{...sex,...extra}}},"patron_climax",{playerWitnessed:false});
+   check(!w(visit(history,large,{wasPressuredIntoStage:true})).relationship.recentSizes,"pressure");
+   history=visit(visit(history));
+   check(!prefersLarger(history,id),"early");
+   history=visit(history);
+   check(prefersLarger(history,id),"private history "+JSON.stringify([test.cY(history,id),w(history).relationship.recentSizes,w(history).lastPatronContext]));
+   check(!prefersLarger({...history,player:s.player},id),"unaffected average");
+   const smaller={...large,penisSize:1};
+   check(!prefersLarger(visit(visit(visit(history,smaller),smaller),smaller),id),"fades");
+   const witnessed=Bt({...history,pendingEvent:null,activeScene:{patron:sex}},"patron_climax");
+   check(witnessed.log.some(x=>x.text.includes("Next to Robin")),"witnessed comparison");
+   __ww.setState({state:history});
+   __ww.getState().saveToSlot(2);
+   check(__ww.getState().loadFromSlot(2)&&prefersLarger(__ww.getState().state,id),"size save");
+   const scene={characterId:id,contact:{act:"sex",minutesAtAct:3,pleasure:{player:15,[id]:99}}};
+   const bedroom={...active,player:history.player,characters:{...active.characters,[id]:{...w(active),stats:{...w(active).stats,arousal:95},relationship:w(history).relationship}},phase:"bedroom",pendingEvent:null,activeScene:{sex:scene}};
+   check(!sizeLimited(bedroom,{contact:{act:"fingering"}}),"other acts");
+   const turn=$Le(bedroom,"keep_going");
+   check(turn.activeScene.sex.contact.pleasure[id]===95 && !turn.activeScene.sex.contact.herClimaxes &&
+     turn.activeScene.sex.sizeRemarkMade,"limit "+JSON.stringify(turn.activeScene.sex));
+   const normal=$Le({...bedroom,player:s.player},"keep_going");
+   check(normal.activeScene.sex.contact.herClimaxes===1,"normal climax "+JSON.stringify(normal.activeScene.sex));
+   dt.getState().set({patronTone:"off"});
+   check(!$Le(bedroom,"keep_going").activeScene.sex.sizeRemarkMade,"quiet");
+   dt.getState().set({patronTone:"commanding"});
    const morning=dxn(res);
    check(morning.log.some(entry=>entry.text.includes('bring me my breakfast')),"morning dialogue");
    check(w(morning).lastPatronContext.acknowledged && dxn(morning)===morning,"morning once");
@@ -116,13 +152,28 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    for(const hidden of [run({wasPressuredIntoStage:true}),run({coercedSinceSlot:state.slot}),run({},"player_intervened"),run({},"patron_satisfied",{playerWitnessed:false})])check(!w(hidden).patronTauntCount,"unexpected taunt");
    state={...state,characters:{...state.characters,[id]:{...w(state),patronTauntCount:1,lastTauntPatron:"Robin"}}};
    check(w(run()).lastTauntCategory==="repeat","repeat visitor");
-   const select=patronToneControl(dt.getState()).props.children[1];
+   const select=patronToneControl(dt.getState()).props.children[1].props.children[1];
    select.props.onChange({target:{value:"off"}});
    check(w(run()).patronTauntCount===1,"tone off");
    select.props.onChange({target:{value:"teasing"}});
    check(w(run()).patronTauntCount===2,"teasing");
    return "OK";
  }));
+ await page.evaluate(()=>{
+   test.dt.getState().set({ageAffirmed:true,contentAcknowledged:true,sfwMode:false});
+   __ww.setState({started:false});
+ });
+ page.setDefaultTimeout(4000);
+ await page.getByRole("button",{name:"Settings",exact:true}).first().click();
+ await page.getByLabel("Starting penis size").selectOption("1");
+ if(!await page.evaluate(()=>test.qb().player.penisSize===1))throw Error("starting size");
+ await page.evaluate(()=>__ww.setState({started:true}));
+ await page.waitForTimeout(300);
+ if(await page.getByText("Skip",{exact:true}).count())await page.getByText("Skip",{exact:true}).click();
+ await page.getByTitle("Menu",{exact:true}).first().click();
+ await page.getByRole("button",{name:"Settings",exact:true}).first().click();
+ await page.getByLabel("Your penis size").selectOption("4");
+ if(!await page.evaluate(()=>__ww.getState().state.player.penisSize===4))throw Error("current size");
  await page.reload();
  if(!await page.evaluate(()=>test.dt.getState().patronTone==='teasing'))throw Error("setting lost");
  if(errors.length)throw Error(errors.join("; "));
