@@ -92,7 +92,11 @@ function answerWifeOrder(state, choice) {
     patron:partner.customerName, day:state.day??1};
   let next = Fo({...state,pendingEvent:void 0},{...partner,barOrderAnswered:true,playerEngaged:false});
   next = W(next,person=>({...person,relationship:{...person.relationship,barOrders:memory}}));
+  const doubleStandard = patronTone()==="commanding"
+    ? '“And if I spent the evening with someone else?” you ask. '+wife.name+' doesn’t hesitate. “I’d expect you to remember your vows.”'
+    : '“What if I did the same?” you ask. “Oh, I’d be terribly jealous,” she says with a smile.';
   const line = obey ? 'You step aside. ' + wife.name + ' nods and turns back to ' + partner.customerName + '.'
+    : object && patronTone()!=="off" && socialWife(state,wife) ? doubleStandard
     : object ? '“I don’t like this,” you tell her. “I know,” she says. “It’s still my decision.”'
     : 'You give her no answer. ' + wife.name + ' waits a moment, then turns away.';
   next = Ge(Ge(next,event.text),line);

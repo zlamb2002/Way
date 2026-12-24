@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -96,6 +96,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
        check(__ww.getState().loadFromSlot(1)&&w(__ww.getState().state).relationship.barOrders.streak===1,"save memory");
      }
      if(answer==="object"){
+       check(out.log.some(x=>x.text.includes("your vows")),"double standard");
        const again={...active,characters:out.characters};
        check(Ote(again).pendingEvent.text.includes("argument"),"remember objection");
      }
@@ -145,6 +146,47 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    dt.getState().set({patronTone:"off"});
    check(!$Le(bedroom,"keep_going").activeScene.sex.sizeRemarkMade,"quiet");
    dt.getState().set({patronTone:"commanding"});
+   // Real settlement, next-night customer factory, service actions and verb routing.
+   const {uIn,fIn,B9,taproomMemory}=test;
+   const mem=g=>taproomMemory(w(g));
+   const witness={...patron,id:"witness",name:"Jasper",age:33};
+   const listener={...patron,id:"listener",name:"Nell",age:30,sex:"f"};
+   const crowd=Zi({...active,characters:{...active.characters,[id]:{...w(active),
+     attributes:{...w(active).attributes,confidence:95,openness:95}}}},witness,"taproom");
+   const settle=(g,seen=true)=>Bt({...g,activeScene:{patron:encounter},pendingEvent:null},"patron_satisfied",{playerWitnessed:seen});
+   const publicEnd=settle(crowd);
+   check(mem(publicEnd).heard.includes("Jasper")&&publicEnd.log.some(x=>x.text.includes("hide a grin")),"public "+JSON.stringify(mem(publicEnd)));
+   check(mem(settle(publicEnd)).remarks===1,"no repeated embarrassment");
+   check(!mem(settle(active)).remarks,"no audience");
+   check(!mem(settle(standard)).regulars.length,"ordinary spouse");
+   const privateEnd=settle(crowd,false);
+   check(mem(privateEnd).regulars.length===1&&!mem(privateEnd).heard.length,"private meeting");
+   const later={...crowd,characters:publicEnd.characters,slot:crowd.slot+1440,activeScene:{},customers:[]};
+   const record={...patron,visitCount:1,boldness:30};
+   const returning=test.G0(record,later.slot,later);
+   check(returning.boldness===38 && test.G0(record,crowd.slot,crowd).boldness===35,"confidence");
+   const greeted=uIn(Zi(later,returning,"taproom"),returning.id);
+   check(greeted.log.some(x=>x.text.includes("Save me the seat")),"recognition");
+   const floor=Zi(Zi(later,{...witness,status:"arrived"},"taproom"),listener,"taproom");
+   const rumor=uIn(floor,witness.id);
+   check(mem(rumor).heard.includes("Nell") && rumor.log.some(x=>x.text.includes("leans toward Nell")),"gossip");
+   check(fIn(rumor,witness.id).log.filter(x=>x.text.includes("leans toward Nell")).length===1,"one rumor");
+   check(!mem(uIn({...floor,slot:floor.slot+7*1440},witness.id)).gossipNight,"stale gossip");
+   dt.getState().set({patronTone:"off"});
+   check(!mem(settle(crowd)).heard.length && !mem(uIn(floor,witness.id)).gossipNight,"quiet floor");
+   dt.getState().set({patronTone:"commanding"});
+   const other={...w(standard),id:"other",name:"Emma",age:26};
+   const room=is({...floor,characters:{...floor.characters,other}},"other","taproom");
+   const flirt={type:"verb",verb:"flirt",target:{kind:"character",id:"other"}};
+   check(!mem(B9(floor,{...flirt,target:{kind:"patron",name:"Nell"}})).objections,"blocked flirt");
+   const seen=B9(room,flirt);
+   check(mem(seen).objections===1&&w(seen).relationship.trust<w(floor).relationship.trust,"loyalty "+JSON.stringify(seen.log.slice(-2)));
+   check(mem(B9(seen,flirt)).objections===1,"no stacking");
+   check(!mem(B9(is(room,id,"kitchen"),flirt)).objections,"unseen flirt");
+   check(!mem(B9(floor,{...flirt,target:{kind:"character",id}})).objections,"own wife");
+   __ww.setState({state:rumor});
+   __ww.getState().saveToSlot(3);
+   check(__ww.getState().loadFromSlot(3)&&mem(__ww.getState().state).heard.includes("Nell"),"saved gossip");
    const morning=dxn(res);
    check(morning.log.some(entry=>entry.text.includes('bring me my breakfast')),"morning dialogue");
    check(w(morning).lastPatronContext.acknowledged && dxn(morning)===morning,"morning once");

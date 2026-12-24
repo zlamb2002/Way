@@ -26,6 +26,8 @@ function patronToneControl(settings) {
 
 // Keep a per-wife rotation without drawing from the simulation's RNG.
 function patronTaunt(state, encounter, patron, location) {
+  const previous = state;
+  state = patronMemory(state,encounter,patron);
   const before = state;
   state = rememberSize(state,encounter,patron);
   const tone = patronTone(), wife = w(state), last = wife.lastPatronContext;
@@ -94,7 +96,9 @@ function patronTaunt(state, encounter, patron, location) {
   const lead = [" holds your gaze. ", " beckons you closer. ", " gives you a slow smile. ", " lowers her voice. "];
   const comparison = before !== state && npcSize(patron) >= 3 && prefersLarger(state,state.primaryCharacterId)
     ? sizeRemark(state,guest) : "";
-  const text = name + lead[count % lead.length] + (comparison || lines[category][index % lines[category].length]);
+  const publicLine = previous !== before && publicRemark(state,patron,location);
+  if (publicLine) state = publicLine.state;
+  const text = publicLine?.text || name + lead[count % lead.length] + (comparison || lines[category][index % lines[category].length]);
   const next = W(state, current => ({
     ...current, patronTauntCount:count+1, lastTauntPatron:guest,
     lastTauntCategory:category, lastTauntIndex:index,

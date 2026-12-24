@@ -5,6 +5,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('l=Math.min(100,e.boldness+s),c=e.chemistry','l=Math.min(100,e.boldness+s+familiarBoldness(n,e)),c=e.chemistry'),
+    ('return ze({...e,customers:o},{slot:e.slot,text:Zt(e,n,`You welcome ${n.name} and show {them} to a seat.`)})',
+     'return tableTalk(ze({...e,customers:o},{slot:e.slot,text:Zt(e,n,`You welcome ${n.name} and show {them} to a seat.`)}),n,true)'),
+    ('return ze({...e,customers:s},{slot:e.slot,text:`${n.name} orders ${o.replace(/_/g," ")}.`})',
+     'return tableTalk(ze({...e,customers:s},{slot:e.slot,text:`${n.name} orders ${o.replace(/_/g," ")}.`}),n,false)'),
+    ('if(m)return Rmn(e,m,d.t.kind==="character"?d.t.id:void 0);',
+     'if(m){const result=Rmn(e,m,d.t.kind==="character"?d.t.id:void 0);return t==="flirt"&&result!==e?witnessedFlirt(result,d):result}'),
+    ('XLe(y,d.a,d.t,d.room)?vE(y,d.a,d.t,d.room,l.line(d,_)):y}',
+     'y=XLe(y,d.a,d.t,d.room)?vE(y,d.a,d.t,d.room,l.line(d,_)):y,t==="flirt"?witnessedFlirt(y,d):y}'),
     ('player:{stats:{...TIn},fatigue:0', 'player:{penisSize:dt.getState().playerSize??2,stats:{...TIn},fatigue:0'),
     ('function NOe(e,t){const n=S$t(e,t);','function NOe(e,t){e={...e,penisSize:npcSize(e)};const n=S$t(e,t);'),
     ('function Zi(e,t,n){const o={...e,customers:', 'function Zi(e,t,n){if(t.kinPersonId)t={...t,penisSize:npcSize({...t,penisSize:null})};const o={...e,customers:'),
@@ -75,7 +84,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

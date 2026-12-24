@@ -19,3 +19,13 @@ A dominant spouse can decline an interruption. The usual patron panel gives the 
 She can ask the player to clean the taproom, or to give her space when there is no cleaning to do. Complying raises trust and mood by one, lowers resentment by one and nudges her control affinity through the normal growth function. Cleaning uses the normal timed job. Disagreeing lowers mood by two and increases resentment by one or two. Ignoring her costs one mood and adds one resentment. Neither forces the meeting to end.
 
 The wife remembers the last reply, patron, day, and consecutive agreements in her relationship state. Confidence, control and repeated compliance make her firmer. Openness and loyalty affect whether she speaks publicly. Firm spouses may initiate an order once per shift while the player works the floor. Answering a second time during the same meeting cannot change stats again. The taunt setting controls wording independently of her decisions.
+
+## Taproom memory
+
+A dominant adult spouse remembers successful, comfortable intimate meetings with adult patrons. Each separate night adds three boldness on a return visit, up to nine extra points within the usual 100-point limit. A regular may recognize the keeper when greeted. Private meetings can build familiarity without creating witnesses.
+
+An outspoken wife can address a nearby table once a shift after a meeting the player watched openly. Guests present can pass the story to another customer during greetings or orders on a later shift. The game tracks up to 32 regulars and 48 listeners per spouse. One retelling is allowed per night, and the story goes quiet after seven nights without another public remark.
+
+Objecting to her bar order brings up her expectations even in a single-companion game. If she sees the player flirt with someone else in the taproom, the first incident per shift costs one trust and two mood, with one resentment on the first occasion and two thereafter. The normal verb availability rules still apply. The Off setting silences extra banter and leaves a neutral reaction to witnessed flirting. Relationship effects and familiarity remain active.
+
+Edit social.js for these rules and rerun the installer above. Existing saves start with empty taproom memories.

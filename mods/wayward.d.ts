@@ -1259,6 +1259,16 @@ export interface WifeLatitude {
 	marital?: Record<string, LatitudeRead>;
 }
 export interface WifeRelationship {
+	readonly taproom?: {
+		regulars: {name: string; night: number; count: number}[];
+		heard: string[];
+		remarks: number;
+		objections: number;
+		remarkNight?: number;
+		gossipNight?: number;
+		greetingNight?: number;
+		objectionNight?: number;
+	};
 	readonly recentSizes?: readonly number[];
 	readonly barOrders?: { last: "obey" | "ignore" | "object"; streak: number; patron: string; day: number };
 	readonly trust: number;
