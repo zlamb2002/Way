@@ -9,10 +9,11 @@ async function checkBuild(browser, file) {
   // Expose engine functions in this test page only.
   const html = fs.readFileSync(path.resolve(__dirname,'../..',file),'utf8').replace(
     'const _Y=[{id:"spouse"',
-    'window.engine={is,qb,fo,el,ue,Pye,Qt,staffPay,staffMorning,addStaff,staffJobs,Uk,Rt,Tn,Ku,Zi,Zn,je,sw,An,Eq,zo,Vv,Q_,QSe,gr,jn,OK,cY,Xv,Nn,ur,Lqt,get dt(){return dt}};const _Y=[{id:"spouse"');
+    'window.engine={WIn,Dkn,get s8e(){return s8e},is,qb,fo,el,ue,Pye,Qt,staffPay,staffMorning,addStaff,staffJobs,Uk,Rt,Tn,Ku,Zi,Zn,je,sw,An,Eq,zo,Vv,Q_,QSe,gr,jn,OK,cY,Xv,Nn,ur,Lqt,get dt(){return dt}};const _Y=[{id:"spouse"');
   await page.route('**/*',r=>r.request().resourceType()==='document'
     ? r.fulfill({body:html,contentType:'text/html'}) : r.abort());
   await page.goto('http://localhost/index.html');
+  if(errors.length)throw Error(errors.join("; "));
   page.setDefaultTimeout(3500);
   await page.evaluate(()=>{
     engine.dt.getState().set({ageAffirmed:true,contentAcknowledged:true,sfwMode:true});
@@ -58,9 +59,43 @@ async function checkBuild(browser, file) {
     const morning=staffMorning(engine.is(state,sid,"elena_room"));
     check(ue(morning,sid)==="taproom"&&fo(morning,sid)==="child","next morning");
     window.solo=solo;
+    const room="staff_room",knock={type:"knock_on_door",room};
+    check(engine.An(state)==="bedroom"&&Tn(state,sid,engine.An)===room,"separate beds");
+    const other=addStaff(engine.qb({wifeArchetypeId:ids[0],relationshipType:"employee"}),{id:ids[2],role:"child"});
+    check(engine.An(other)==="elena_room"&&Tn(other,sid,engine.An)===room,"two own rooms");
+    const night=engine.WIn({...state,phase:"closed",slot:1480});
+    check(ue(night,sid)===room&&ue(night,main)==="bedroom"&&night.primaryCharacterId===main,"turn in "+ue(night,sid));
+    const later=engine.Dkn({...night,slot:night.slot+80,pendingEvent:undefined});
+    check(later.characters[sid].currentTask==="sleeping"&&ue(later,sid)===room,"sleep in own bed");
+    const separate=engine.WIn({...other,phase:"closed",slot:1480});
+    check(ue(separate,main)==="elena_room"&&ue(separate,sid)===room,"separate non-spouse bedrooms");
+    check(ue(Uk(state,knock),"player")==="bedroom","empty room");
+    const home=engine.is(state,sid,room);
+    const asleep=Qt(home,sid,c=>({...c,currentTask:"sleeping"}));
+    check(ue(Uk(asleep,knock),"player")==="bedroom","asleep");
+    const visit=Uk(home,knock);
+    check(ue(visit,"player")===room&&ue(visit,main)==="bedroom","visit "+visit.log.at(-1).text);
+    check(ue(Uk(visit,{type:"go_to_bedroom"}),"player")==="bedroom","return");
+    check(ue(engine.s8e(home),sid)===room,"room sync");
+    const oldDay=engine.is(state,sid,"elena_room");
+    delete oldDay.locations[room];
+    __ww.setState({state:oldDay});
+    g.saveToSlot(3);
+    check(g.loadFromSlot(3)&&ue(__ww.getState().state,sid)===room&&__ww.getState().state.characters[sid].retiredAtSlot==null,"daytime legacy room");
+    const legacy={...state,phase:"bedroom",locations:{...state.locations}};
+    delete legacy.locations[room];
+    __ww.setState({state:legacy});
+    g.saveToSlot(3);
+    check(g.loadFromSlot(3)&&ue(__ww.getState().state,sid)===room,"old save");
+    __ww.setState({state:night});
+    g.saveToSlot(3);
+    check(g.loadFromSlot(3)&&ue(__ww.getState().state,sid)===room,"night save");
+    __ww.setState({state:home});
   },ids);
   await page.waitForTimeout(500);
   if(await page.getByText("Skip",{exact:true}).count())await page.getByText("Skip",{exact:true}).click();
+  await page.getByRole("button",{name:/Knock on .*’s door/}).first().click();
+  await page.getByRole("button",{name:/Back to your bedroom/}).first().click();
   await page.getByTitle("Menu",{exact:true}).first().click();
   await page.getByRole("button",{name:"Settings",exact:true}).first().click();
   await page.getByLabel(/’s priority/).last().selectOption("cook");

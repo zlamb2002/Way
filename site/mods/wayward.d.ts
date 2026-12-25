@@ -2369,7 +2369,7 @@ export interface OurPast {
 	together: Together;
 	heart?: string;
 }
-export type LocationId = "taproom" | "back_room" | "bedroom" | "elena_room" | "upstairs_hall" | "upstairs_room_2" | "bathhouse" | "bathroom" | "market" | "side_job" | "merchant" | "wilds" | "kitchen" | "village";
+export type LocationId = "taproom" | "back_room" | "bedroom" | "elena_room" | "staff_room" | "upstairs_hall" | "upstairs_room_2" | "bathhouse" | "bathroom" | "market" | "side_job" | "merchant" | "wilds" | "kitchen" | "village";
 export type ActorId = string;
 export interface BackRoomParty {
 	occupiedBy: "town_watch" | "merchants" | "soldiers" | "nobles" | "smugglers";

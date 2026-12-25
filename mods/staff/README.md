@@ -7,3 +7,9 @@ In an existing game, open **Menu → Settings → Second companion** and choose 
 Under **Settings → Tavern staff**, choose a work priority for each character. Each considers her preferred jobs first, then falls back to other available jobs. Both use the game's normal task timers, decision system, customer queue, kitchen stock and till. Find either character in her current room to talk. The first remains the main character for story events.
 
 Run `python mods/staff/install.py` after changing staff.js. The installer updates the three standalone builds and expects the family roles and patron dialogue patches. Run `CHROMIUM_PATH=/usr/bin/chromium node mods/staff/test.cjs` with Playwright installed to exercise the mobile controls and game mechanics.
+
+## Second companion’s room
+
+Her bedroom appears under her name on the house map. It does not use a rental slot or change the first companion’s bedroom. You can also knock from your bedroom. She can answer, decline or be asleep or away. Use **Back to your bedroom** to leave.
+
+Closing up sends her to her own bed using the normal bedtime routine. She returns to the taproom the next day. Older two-companion saves receive the room when loaded.

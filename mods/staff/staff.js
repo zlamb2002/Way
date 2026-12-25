@@ -15,6 +15,7 @@ function addStaff(state,pick) {
   // Keep the player's age consistent when the engine changes character focus.
   const playerAge=OK(state,st)??18;
   next={...next,player:{...next.player,age:pick.role==="child"?Math.max(playerAge,age+18):playerAge},rngState:xu()};
+  if (next.phase==="bedroom") next=staffBedtime(next);
   return Ge(next,member.name+" joins you at the tavern as your "+Gp(pick.role).roleNoun+".");
 }
 
@@ -83,4 +84,46 @@ function StaffPanel({creating=false,first}) {
     u.jsx("p",{className:"text-stone-400 text-xs mt-2",children:second?
       "When their preferred work is done, both help with other jobs.":"Optional. Set work priorities in Settings."})
   ]});
+}
+
+function staffRoomName(state) {
+  const member=state.characters[staffId];
+  return member?member.name+"’s room":"Staff room";
+}
+
+function staffBedtime(state) {
+  const member=state.characters[staffId];
+  if (!member || ["away","at_market","passed_out"].includes(member.currentTask) ||
+      K(state)?.characterId===staffId || Oe(state)?.characterId===staffId ||
+      vd(state,ue(state,staffId)) || state.rescuePending) return state;
+  return Rt(state,staffId,s=>{
+    if (member.currentTask==="sleeping" || member.retiredAtSlot!=null)
+      return ue(s,staffId)===An(s)?s:Ct(s,An(s));
+    return Sy(s,"night_over");
+  });
+}
+
+function restoreStaffRoom(state) {
+  if (!state?.characters?.[staffId] || state.locations?.staff_room) return state;
+  const next={...state,locations:{...state.locations,staff_room:{occupants:[]}}};
+  if (next.pendingEvent || wze(next.activeScene)) return next;
+  if (next.phase==="bedroom") return staffBedtime(next);
+  return ue(next,staffId)==="elena_room"?is(next,staffId,"staff_room"):next;
+}
+
+function staffKnock(state) {
+  if (!state.characters[staffId] || !mH(state)) return state;
+  return Rt(state,staffId,s=>LYe(qTn(s,"staff_room")));
+}
+
+function StaffRoom({dispatch}) {
+  const state=ne(s=>s.state);
+  return u.jsx(Ejn,{dispatch,room:"staff_room",wife:state.characters[staffId],wifeLoc:ue(state,staffId)});
+}
+
+function StaffDoor({dispatch}) {
+  const state=ne(s=>s.state), member=state.characters[staffId];
+  if (!member || !mH(state)) return null;
+  return u.jsx(Et,{label:"Knock on "+member.name+"’s door",description:"See if she’s in her room.",
+    onClick:()=>dispatch({type:"knock_on_door",room:"staff_room"})});
 }
