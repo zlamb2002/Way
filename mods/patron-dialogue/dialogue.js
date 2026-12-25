@@ -143,6 +143,7 @@ function resolveOwnFlirt(state, event) {
 
 function independentFlirtLine(state, event, outcome) {
   const name = w(state).name, guest = event.customerName;
+  outcome=warmReception(state,event.customerId,"let_handle",Y(w(state)));
   if (outcome === "warm") return name + ' draws up a chair. “Keep talking, ' + guest + '. I’ll tell you when I’ve heard enough.”';
   if (outcome === "laughed_off") return name + ' laughs. “That was your best line, ' + guest + '? Try again when you’ve thought of a better one.”';
   return name + ' cuts ' + guest + ' short. “I’m not interested.” She goes back to work.';

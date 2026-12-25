@@ -29,3 +29,9 @@ An outspoken wife can address a nearby table once a shift after a meeting the pl
 Objecting to her bar order brings up her expectations even in a single-companion game. If she sees the player flirt with someone else in the taproom, the first incident per shift costs one trust and two mood, with one resentment on the first occasion and two thereafter. The normal verb availability rules still apply. The Off setting silences extra banter and leaves a neutral reaction to witnessed flirting. Relationship effects and familiarity remain active.
 
 Edit social.js for these rules and rerun the installer above. Existing saves start with empty taproom memories.
+
+## Guest courtship and dominant initiative
+
+Adult female patrons visiting without a husband can show interest at greeting. The usual Flirt, Hold hands and Kiss actions use the game's relationship rolls in ask mode. While drinking, they can flirt with an available interested guest. If he reciprocates, she may ask for a kiss at least eight minutes later. A refusal ends her pursuit for that visit. These encounters use the ordinary social verbs and do not start the wife-specific scene engine.
+
+Dominant adult wives give more weight to approaching a patron and can approach even with low openness. Interested company gets a warm reception and a 28-point willingness bonus on comfortable requests without a hard boundary. The game still checks the individual request. A well-received meeting no longer adds distress from its stage alone. The general request for backup no longer fires for dominant wives. Specific fear, withdrawal and rescue events still work. Resolve any prompt already open when loading an older save.

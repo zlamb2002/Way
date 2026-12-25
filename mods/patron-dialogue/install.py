@@ -5,6 +5,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('t.leansOn&&[l,c].some($=>$.kind==="patron"&&!al(e,$.customer))?',
+     't.leansOn&&[l,c].some($=>$.kind==="patron"&&!al(e,$.customer))&&!guestCourtship(e,t,l,c,s)?'),
+    ('function TWe(e){var h;const t=Al()', 'function TWe(e){var h;const social=guestTurn(e);if(social!==e)return{state:social,event:null};const t=Al()'),
+    ('const a=fWe(t,n);if(a==="laughed_off")','const a=warmReception(o,e.customerId,t,n);if(a==="laughed_off")'),
+    ('const s=fWe(n,o);return s?whn','const s=warmReception(e,t,n,o);return s?whn'),
+    ('i.add(`base willingness (','if(!r.hardBoundary&&eagerCompany(e,s,n))i.add("her choice of company","base",28);i.add(`base willingness ('),
+    ('id:"desire_approach_patron",audience:"patron",satisfies:{desire:65},gate:"kiss_chaste",towardPatron:(e,t)=>nm(e,t.drinkingPatrons),condition:(e,t)=>!K(e)&&Y(w(e)).openness>=50&&t.drinkingPatrons.length>0,execute:(e,t)=>{const n=',
+     'id:"desire_approach_patron",audience:"patron",satisfies:{desire:65},gate:"kiss_chaste",weight:e=>socialWife(e,w(e))?2:1,towardPatron:(e,t)=>assertiveApproach(e,t)??nm(e,t.drinkingPatrons),condition:(e,t)=>!!assertiveApproach(e,t)||!K(e)&&Y(w(e)).openness>=50&&t.drinkingPatrons.length>0,execute:(e,t)=>{const guest=assertiveApproach(e,t);if(guest)return takeInitiative(e,guest);const n='),
+    ('Vr=Math.max(0,(50-Yn)*.18+Ze*3-2+dn)', 'Vr=enjoyedMeeting(U,s,m,t)?0:Math.max(0,(50-Yn)*.18+Ze*3-2+dn)'),
+    ('return(((t=w(e).propositionPressure)==null?void 0:t.distressed)??0)>=60',
+     'return !socialWife(e,w(e))&&(((t=w(e).propositionPressure)==null?void 0:t.distressed)??0)>=60'),
     ('l=Math.min(100,e.boldness+s),c=e.chemistry','l=Math.min(100,e.boldness+s+familiarBoldness(n,e)),c=e.chemistry'),
     ('return ze({...e,customers:o},{slot:e.slot,text:Zt(e,n,`You welcome ${n.name} and show {them} to a seat.`)})',
      'return tableTalk(ze({...e,customers:o},{slot:e.slot,text:Zt(e,n,`You welcome ${n.name} and show {them} to a seat.`)}),n,true)'),
@@ -84,7 +95,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

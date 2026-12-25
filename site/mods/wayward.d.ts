@@ -2735,6 +2735,8 @@ export interface CustomerFlirts {
 }
 export type WomanPatronKind = "local_wife" | "widow" | "traveller" | "adventurer";
 export interface Customer {
+	courting?: {id: string; slot: number};
+	courtingDone?: boolean;
 	penisSize?: 0 | 1 | 2 | 3 | 4 | null;
 	id: string;
 	name: string;

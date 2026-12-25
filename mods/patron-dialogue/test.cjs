@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -178,7 +178,47 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    const other={...w(standard),id:"other",name:"Emma",age:26};
    const room=is({...floor,characters:{...floor.characters,other}},"other","taproom");
    const flirt={type:"verb",verb:"flirt",target:{kind:"character",id:"other"}};
-   check(!mem(B9(floor,{...flirt,target:{kind:"patron",name:"Nell"}})).objections,"blocked flirt");
+   const nell={kind:"patron",name:"Nell"},player={kind:"player"};
+   check(!mem(B9(floor,{...flirt,target:{kind:"patron",name:"Absent"}})).objections,"blocked flirt");
+   check(test.qpn(floor,"flirt",player,nell,"ask")===null,"female guest can flirt");
+   check(test.qpn(floor,"kiss",player,nell,"ask")===null && test.qpn(floor,"kiss",player,nell,"try")!==null,"guest choice");
+   check(mem(B9(floor,{...flirt,target:nell})).objections===1,"visible flirting");
+   const pair={...floor,customers:floor.customers.map(p=>({...p,status:"drinking",intent:p.sex==="f"?"drink_only":"interested",arrivedAtSlot:floor.slot-10}))};
+   const savedRandom=Math.random;
+   try {
+     Math.random=()=>0;
+     const play=test.TWe(pair).state;
+     check(play.customers[1].courting && !play.customers[1].courtingDone,"flirt back "+JSON.stringify(play.log.slice(-2)));
+     check(test.guestTurn(play)===play,"courtship cooldown");
+     const kiss=test.guestTurn({...play,slot:play.slot+9});
+     check(kiss.customers[1].courtingDone && kiss.log.some(x=>x.text.includes("kiss")),"kiss "+JSON.stringify(kiss.log.slice(-1)));
+     check(test.guestTurn(kiss)===kiss,"completed courtship");
+     let rolls=0;
+     Math.random=()=>rolls++===0 ? 0 : .999;
+     const declined=test.guestTurn(pair);
+     check(declined.customers[1].courtingDone && !test.HSe(declined,{kind:"patron",name:"Jasper"},nell),"declined flirt");
+     const afterNo={...declined,slot:declined.slot+10};
+     check(test.guestTurn(afterNo)===afterNo,"no repeat after refusal");
+     Math.random=()=>0;
+     const saved={...pair,pendingEvent:{type:"flirt"}};
+     check(test.guestTurn(saved)===saved,"pending event");
+     const arrival={...pair,customers:pair.customers.map(p=>p.id==="listener"?{...p,status:"arrived"}:p)};
+     check(test.HSe(uIn(arrival,"listener"),nell,player)>0,"greeting attraction");
+   } finally { Math.random=savedRandom; }
+   const companion={...patron,intent:"interested",mood:"neutral"};
+   const willing={...active,activeScene:{},customers:[companion]};
+   const move=test.g7t().find(x=>x.id==="desire_approach_patron");
+   const start=move.execute(willing,test.s3e(willing)).state;
+   check(K(start)?.elenaInitiated && start.log.some(x=>x.text.includes("catches your eye")),"her initiative");
+   check(test.warmReception(willing,companion.id,"let_handle",{confidence:75})==="warm","flirts back");
+   check(test.warmReception({...willing,rescuePending:{}},companion.id,"let_handle",{confidence:75})==="laughed_off","normal reaction during rescue");
+   const req={kind:"patron_request",activeCustomerId:companion.id,comfortWithPatron:65};
+   const boosted=(g,r)=>test.AE(g,"sex_vaginal",r).contributions.some(c=>c.label==="her choice of company");
+   check(boosted(willing,req)&&!boosted(willing,{...req,pressureLevel:5})&&!boosted({...willing,rescuePending:{}},req),"willingness");
+   const ask=test.nRe.find(x=>x.id==="ask_distressed_by_patrons");
+   const troubled=g=>({...g,characters:{...g.characters,[id]:{...w(g),propositionPressure:{distressed:90}}}});
+   check(!ask.available(troubled(willing))&&ask.available(troubled(standard)),"backup popup");
+   check(w(visit(willing,companion)).propositionPressure?.distressed===0,"comfortable meeting");
    const seen=B9(room,flirt);
    check(mem(seen).objections===1&&w(seen).relationship.trust<w(floor).relationship.trust,"loyalty "+JSON.stringify(seen.log.slice(-2)));
    check(mem(B9(seen,flirt)).objections===1,"no stacking");

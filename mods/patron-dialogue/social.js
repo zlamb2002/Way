@@ -79,6 +79,7 @@ function tableTalk(state,guest,greeting) {
   const wife=w(state), memory=taproomMemory(wife), night=je(state.slot);
   if (!E3(state) || !socialWife(state,wife) || patronTone()==="off" ||
       Zu(state,"taproom")!=="openly" || !socialGuest(state,guest) || state.rescuePending) return state;
+  if (greeting && guest.sex==="f") state=guestWelcome(state,guest);
   const regular=familiarGuest(state,guest.name);
   if (greeting && regular && me(state)==="taproom" && memory.greetingNight!==night) {
     const line=regular.count===1 ? "“Save me the seat near "+wife.name+", will you?”" :
