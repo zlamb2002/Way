@@ -1,7 +1,7 @@
 // Keep the engine's contact and participant keys. The patron is the actor
 // in the act catalogue, while the player takes the receiving role.
-function startPartnerScene(state,guest,answer) {
-  const scene={characterId:guest.id,partnerName:guest.name,rolePartner:true,
+function startPartnerScene(state,guest,answer,debtDeal) {
+  const scene={characterId:guest.id,partnerName:guest.name,rolePartner:true,debtDeal,
     startedAtSlot:state.slot,contact:{act:answer==="oral"?"blowjob":"anal",
       minutesAtAct:0,pleasure:{[DA]:15,[guest.id]:15}}};
   const next={...state,activeScene:{...state.activeScene,sex:scene}};
@@ -25,6 +25,7 @@ function partnerMenu(state,scene) {
     choices:[]};
   if (!guest) card.text="Your private time has been interrupted.";
   else {
+    if (scene.debtDeal) card.text+="\n"+scene.debtDeal.credit+"g off the debt on completion. Stop early to keep negotiating.";
     if (scene.note) card.text+="\n"+scene.note;
     if (scene.playerFinished) card.text+="\nYou’ve finished. You can continue or stop.";
     if (mn(scene)>=100) {
@@ -38,7 +39,7 @@ function partnerMenu(state,scene) {
       {id:"partner_fast",label:"Pick up the pace",description:"Build his pleasure more quickly."});
     if (!scene.playerFinished) card.choices.push(
       {id:"partner_focus",label:"Focus on yourself",description:"Give your own pleasure priority."});
-    if (!scene.switchDeclined) card.choices.push(
+    if (!scene.debtDeal && !scene.switchDeclined) card.choices.push(
       {id:"partner_switch",label:oral?"Ask to receive anal sex":"Offer oral sex",description:"Change only if you both agree."});
     card.choices.push({id:"partner_pause",label:"Take a break",description:"Pause for one minute."});
   }
@@ -52,7 +53,9 @@ function endPartnerScene(state,scene,reason) {
   const guest=next.customers.find(p=>p.id===scene.characterId && p.name===scene.partnerName);
   if (guest && guest.status!=="gone" && ue(next,guest.id)==="back_room") next=is(next,guest.id,"taproom");
   if (Qe(next)==="back_room") next=is(next,xe,"taproom");
+  if (scene.debtDeal) return settleCollector(next,scene);
   if (guest && scene.sharedMinutes>0) {
+    next={...next,player:{...next.player,privatePatronKnown:true}};
     next=Ql(next,Vo(guest),st,{familiarity:3,romance:2,desire:2});
   }
   return j(next,reason==="finished"?"You and "+scene.partnerName+" finish your time together.":

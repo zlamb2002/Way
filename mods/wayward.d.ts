@@ -622,6 +622,7 @@ export interface Telling {
 export type SexSceneType = "kissing" | "bold_touch" | "groping" | "grinding" | "lap_dance" | "thigh_job" | "handjob" | "rubbing_her" | "fingering" | "mutual_touching" | "blowjob" | "deepthroat" | "cunnilingus" | "face_sitting" | "sixty_nine" | "breast_worship" | "titfuck" | "sex" | "riding" | "standing_sex" | "sex_rough" | "anal_fingering" | "anal";
 export type TouchPlace = "hand" | "arm" | "shoulder" | "face" | "waist" | "thigh" | "belly" | "backside" | "breasts";
 export interface ActiveSexScene {
+	debtDeal?: { credit: number; neg: NonNullable<GameState["collectorNeg"]> };
 	rolePartner?: boolean;
 	partnerName?: string;
 	playerFinished?: boolean;
@@ -1427,6 +1428,7 @@ export interface PlayerMagic {
 	};
 }
 export interface Player {
+	privatePatronKnown?: boolean;
 	borrowedApronNight?: number;
 	penisSize?: 0 | 1 | 2 | 3 | 4;
 	stats: CharacterStats;
@@ -1601,6 +1603,7 @@ export interface GameState {
 		step: "open" | "offer";
 		declined: CollectorDemandId[];
 		offered?: CollectorDemandId;
+		personalCredit?: number;
 		elenaOffered?: boolean;
 		elenaStatedPlan?: PatronInteractionStage;
 	};

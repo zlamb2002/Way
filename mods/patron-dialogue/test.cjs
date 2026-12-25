@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -387,6 +387,41 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
        check(scene(finish)?.playerFinished&&test.mn(scene(finish))===100,"shared progression "+JSON.stringify([scene(finish),finish.log.slice(-2)]));
        check(finish.player.climaxSlots?.length&&finish.customers.find(c=>c.id===partner.id).climaxSlots?.length,"climax history");
        check(!scene(turn(finish,"end")),"finish cleanup");
+       if(option==="anal"){
+         const visit=base=>test.Lne(test.I6e(test.NS({...shiftFor(base,4),pendingCollectorVisit:true,
+           economy:{...base.economy,gold:30,debt:300,collectorStallStreak:2}}),"him"));
+         const ask=(g,action)=>Uk(g,{type:"resolve_event",choiceId:"neg:"+action});
+         const demand=g=>ask(visit(g),"hear");
+         const special=g=>g.collectorNeg?.offered==="wayward.personal";
+         check(!special(demand(stopped)),"immediate exit stays private");
+         const prior=turn(finish,"end");
+         const due=visit(prior);
+         check(!special(ask({...due,economy:{...due.economy,debt:0}},"hear")),"no debt");
+         check(!special(ask({...due,tavern:{...due.tavern,backRoomReady:false}},"hear")),"no room");
+         test.dt.getState().set({sfwMode:true});
+         check(!special(ask(due,"hear")),"safe mode hides demand");
+         test.dt.getState().set({sfwMode:false});
+         const offer=ask(due,"hear");
+         check(special(offer),"collector demand "+JSON.stringify([offer.collectorNeg,offer.pendingEvent?.text,prior.player.privatePatronKnown]));
+         check(!special(ask(offer,"push"))&&!ask(offer,"push").gameOver,"counteroffer");
+         check(ask(offer,"pay").economy.debt===270,"coin remains available");
+         const deal=ask(offer,"take");
+         check(scene(deal)?.debtDeal&&contact(deal).act==="anal"&&deal.customers.some(c=>c.isCollector),"collector joins");
+         const price=scene(deal).debtDeal.credit;
+         check(offer.pendingEvent.text.includes(price+"g")&&!deal.pendingEvent.choices.some(c=>c.id==="partner_switch"),"terms");
+         const early=turn(turn(deal,"steady"),"stop");
+         check(early.economy.debt===300&&!early.customers.some(c=>c.isCollector)&&early.pendingEvent?.type==="collector_visit"&&!special(early),"early exit "+JSON.stringify(early.log.slice(-3)));
+         __ww.setState({state:deal});
+         __ww.getState().saveToSlot(3);
+         check(__ww.getState().loadFromSlot(3),"load agreement");
+         let paid=__ww.getState().state;
+         for(let k=0;k<29&&scene(paid)&&test.mn(scene(paid))<100;k++)paid=turn(paid,"fast");
+         check(scene(paid)&&test.mn(scene(paid))===100,"collector completion "+JSON.stringify(paid.log.slice(-3)));
+         paid=turn(paid,"end");
+         check(test.Yo(paid).work.ledger.at(-1).paid===price,"ledger credit");
+         check(paid.economy.debt===300-price&&paid.economy.gold===30&&!paid.economy.collectorStallStreak&&
+           !paid.customers.some(c=>c.isCollector)&&!scene(paid),"payment "+JSON.stringify(paid.economy));
+       }
      }
    } finally { Math.random=savedRandom; }
    }

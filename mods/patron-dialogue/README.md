@@ -61,3 +61,9 @@ A dominant adult wife can get used to attention during service. Each shift count
 After two qualifying shifts, Openness of 60 or an existing exhibition preference can make her choose the floor over an ordinary invitation to move somewhere private. After four she generally prefers the taproom, with more public approaches, less audience pressure and new remarks. The game still tracks real witnesses, reputation and gossip. Guests interested in her company receive more chances to notice her between encounters.
 
 A discretion agreement, distress, coercion, a prior refusal, rescue, a paid deal or an existing private scene excludes the new public preference. Choosing a location does not grant permission for an act or automatically add onlookers to the encounter. The regular willingness and interruption checks still apply.
+
+## Collector negotiations
+
+After you spend at least one active minute with an adult male regular in a private scene and leave, word reaches the collector. A kiss, a pause or an immediate exit will not trigger this. Earlier saves start without the rumor.
+
+At a regular debt visit, choose **Hear him out**. If the back room is available, he asks for a private encounter with you. The quote uses his usual minimum payment, capped at your outstanding balance. You can counter or pay in coin as usual. Stopping early leaves the debt unchanged. Completing the encounter records the credit in his ledger without taking money from the till. Safe mode disables this demand.

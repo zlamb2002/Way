@@ -5,6 +5,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('function cU(e,t){const n=e.economy.gold', 'function cU(e,t){if(t===personalDemand)e={...e,collectorNeg:{...e.collectorNeg,personalCredit:collectorPrice(e)}};const n=e.economy.gold'),
+    ('return h.filter(d=>!c.has(d.id)&&d.open())','h.push({id:personalDemand,score:2,open:()=>collectorHeard(e)});return h.filter(d=>!c.has(d.id)&&d.open())'),
+    ('function K0n(e){var t;', 'function K0n(e){if(e===personalDemand)return "Agree to receptive anal sex";var t;'),
+    ('function U0n(e,t){if(!BBe(t))','function U0n(e,t){if(t===personalDemand)return collectorTerms(e);if(!BBe(t))'),
+    ('switch(n==null?void 0:n.offered){case"grace":','switch(n==null?void 0:n.offered){case personalDemand:return acceptCollector(e);case"grace":'),
+    ('function vOe(e){var r,a;', 'function vOe(e){if(Oe(e)?.debtDeal)return e;var r,a;'),
     ("function wCe(e,t){if(t.isCollector", "function wCe(e,t){if(Oe(e)?.rolePartner&&Oe(e).characterId===t.id)return null;if(t.isCollector"),
     ('function Il(e){const t=Oe(e),n=e.phase', 'function Il(e){if(Oe(e)?.rolePartner)return partnerMenu(e,Oe(e));const t=Oe(e),n=e.phase'),
     ('function $Le(e,t){var $,O,M;', 'function $Le(e,t){if(Oe(e)?.rolePartner)return partnerAction(e,t);var $,O,M;'),
@@ -124,7 +130,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js', 'collector.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')
