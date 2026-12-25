@@ -72,13 +72,13 @@ function wifeOrder(state) {
     ]};
 }
 
-function wifeResponds(state) {
+function wifeResponds(state,tried=true) {
   const partner = K(state);
   if (partner.barOrderAnswered || !Of(state)) {
     const next = Fo({...state,pendingEvent:void 0},{...partner,playerEngaged:false});
     return Ge(next,_e(state).name + ' shakes her head. “I’ll decide when I’m finished.”');
   }
-  return {...state,pendingEvent:wifeOrder(state)};
+  return {...state,pendingEvent:{...wifeOrder(state),tried}};
 }
 
 function answerWifeOrder(state, choice) {
@@ -90,7 +90,8 @@ function answerWifeOrder(state, choice) {
   const wife = _e(state), {history,firm} = wifeAuthority(wife);
   const memory = {last:answer, streak:obey?(history.streak||0)+1:0,
     patron:partner.customerName, day:state.day??1};
-  let next = Fo({...state,pendingEvent:void 0},{...partner,barOrderAnswered:true,playerEngaged:false});
+  let next = Fo({...state,pendingEvent:void 0},{...partner,barOrderAnswered:true,playerEngaged:false,
+    dismissal:{tried:!!event.tried,task:event.barOrder,answer}});
   next = W(next,person=>({...person,relationship:{...person.relationship,barOrders:memory}}));
   const doubleStandard = patronTone()==="commanding"
     ? '“And if I spent the evening with someone else?” you ask. '+wife.name+' doesn’t hesitate. “I’d expect you to remember your vows.”'
@@ -122,5 +123,43 @@ function wifeCallsAcrossBar(state, action) {
       at(state)!=="taproom" || !Of(state) || !wifeHasFloor(state)) return state;
   const stage = P(partner), {history,firm} = wifeAuthority(_e(state));
   if (!firm || history.day===(state.day??1) || !(stage==="intimate" || mt(stage))) return state;
-  return wifeResponds(state);
+  return wifeResponds(state,false);
+}
+
+// Keep the order on this encounter's own moment. Her most recent order
+// can belong to somebody else by the time she brings this one up.
+function orderMemory(state,partner,reason) {
+  const guest=state.customers.find(p=>p.id===partner.customerId);
+  if (!partner.dismissal || !socialWife(state,w(state)) || !guest || !socialGuest(state,guest) ||
+      partner.wasPressuredIntoStage || partner.coercedSinceSlot!=null ||
+      partner.pressureLevel>0 || partner.hasBeenRefused || partner.pretextOblivious ||
+      state.rescuePending || sO(partner,guest)==="bad" ||
+      ["player_intervened","player_pulled"].includes(reason)) return;
+  return partner.dismissal;
+}
+
+function remembersOrder(state,moment) {
+  return moment?.dismissal && !moment.forced && moment.answer==="watched" &&
+    !state.rescuePending && sw(state)==="spouse";
+}
+
+function orderCallback(state,moment) {
+  const {tried,task,answer}=moment.dismissal;
+  const name=w(state).name, guest=moment.patronName;
+  const tone=dt.getState().sfwMode?"off":patronTone();
+  const cleaned=answer==="obey" && task==="clean";
+  if (tone==="off") return name+' meets your eyes. “I asked you to give me time with '+guest+'. I meant it.”';
+  if (tone==="teasing") return cleaned
+    ? name+' grins. “Do you know what I liked best about my time with '+guest+'? Coming back to spotless tables.”'
+    : name+' smiles. “I think you were hoping I’d pick you over '+guest+'. Sweet of you, really.”';
+  if (cleaned && tried) return name+' laughs. “You wanted me to stop. I wanted '+guest+'. And which of us ended up scrubbing tables?” She glances down at the wood. “You missed a spot.”';
+  if (cleaned) return name+' smiles. “I had '+guest+' all to myself, and you had every table in the place. I’d call that a good night.”';
+  if (answer==="object") return name+' raises an eyebrow. “I heard every word, husband. Did you think I stayed with '+guest+' because you hadn’t explained yourself properly?”';
+  if (tried) return name+' laughs softly. “You came over to tell me to leave '+guest+'. How did that work out for you, husband?”';
+  return name+' smiles. “I wanted time with '+guest+'. You can see how much your approval mattered.”';
+}
+
+function orderReplies(choices) {
+  return choices.map(c=>c.id==="stop"?{...c,label:"I meant it. I don’t want that again."}:
+    c.id==="silence"?{...c,description:"Let her remark stand."}:c);
 }

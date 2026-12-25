@@ -706,6 +706,7 @@ export interface AlertHistoryEntry {
 	resolvedChoiceId?: string;
 }
 export interface PendingEvent {
+	tried?: boolean;
 	roleOffer?: { kind: "interest" | "ribbon" | "introduce" | "date" | "private"; night: number; id?: string; name?: string };
 	barOrder?: "clean" | "space";
 	type: CustomerEventType | "wife_conversation" | "sex_scene" | "patron_interaction" | "elena_ask" | "situation_step" | "confrontation" | "outfit_reaction" | "back_room_interrupt" | "dishevelment" | "collector_visit" | "collector_briefing" | "patron_interrupt_refused" | "alert" | "leaving_confrontation" | "family_visit_moment" | "house_word_question" | "wife_walks_in" | "wife_hears" | "go_out" | "house_talk" | "who_goes";
@@ -1916,6 +1917,7 @@ export type MomentKnowledge = "saw" | "was_told" | "none";
 export type MomentVoice = "called_out" | "tested" | "wondered" | "confessed" | "partial" | "denied" | "told";
 export type MomentReply = "meant" | "not_that_far" | "stop" | "silence" | "asked_her" | "asked_feel" | "asked_why" | "tell_me" | "not_now";
 export interface Moment {
+	dismissal?: ActivePatronInteraction["dismissal"];
 	id: string;
 	day: number;
 	slot: number;
@@ -2511,6 +2513,7 @@ export interface ActiveBathhouseActivity {
 export type StageEntryWay = "ladder" | "self" | "lunge" | "override" | "opportunism" | "pretext" | "ask" | "act" | "handoff" | "road";
 export type LateralActKind = "cunnilingus" | "self_stroke";
 export interface ActivePatronInteraction {
+	dismissal?: { tried: boolean; task: "clean" | "space"; answer: "obey" | "ignore" | "object" };
 	barOrderAnswered?: boolean;
 	kind?: "patron_led" | "solo" | "husband_led";
 	characterId: CharacterId;

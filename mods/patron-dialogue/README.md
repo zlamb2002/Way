@@ -16,6 +16,8 @@ This applies to new decisions in existing saves. Resolve any prompt already open
 
 A dominant spouse can decline an interruption. The usual patron panel gives the player an objection instead of a veto. The response uses the native refusal event and cannot be forced through by sending her on an errand or ejecting her current guest. This only applies while she is comfortable in an ordinary patron interaction. Rescue, pressure, distress, and refusal conditions keep the original paths. Each participant can still decide to stop.
 
+A witnessed encounter remembers whether the player objected, what she asked him to do and how he answered. If she brings it up later, she can tease him about that particular order. The usual conversation timing and reply mechanics still apply.
+
 She can ask the player to clean the taproom, or to give her space when there is no cleaning to do. Complying raises trust and mood by one, lowers resentment by one and nudges her control affinity through the normal growth function. Cleaning uses the normal timed job. Disagreeing lowers mood by two and increases resentment by one or two. Ignoring her costs one mood and adds one resentment. Neither forces the meeting to end.
 
 The wife remembers the last reply, patron, day, and consecutive agreements in her relationship state. Confidence, control and repeated compliance make her firmer. Openness and loyalty affect whether she speaks publicly. Firm spouses may initiate an order once per shift while the player works the floor. Answering a second time during the same meeting cannot change stats again. The taunt setting controls wording independently of her decisions.

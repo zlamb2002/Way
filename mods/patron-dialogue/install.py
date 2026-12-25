@@ -5,6 +5,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('answer:XIt(t,n,o,r),readAtTime:', 'answer:XIt(t,n,o,r),dismissal:orderMemory(e,t,n),readAtTime:'),
+    ('if(D2(t)&&r&&FZt(n,t)>=BZt)return"called_out"', 'if(D2(t)&&r&&FZt(n,t)>=BZt)return remembersOrder(e,t)?"wondered":"called_out"'),
+    ('function JZt(e,t,n,o){const s=e.slot', 'function JZt(e,t,n,o){if(remembersOrder(e,t)&&["called_out","wondered","tested","told"].includes(n))return orderCallback(e,t);const s=e.slot'),
+    ('const s=ZZt(t,n,o);return pf(e)?s:', 'const raw=ZZt(t,n,o),s=remembersOrder(e,n)?orderReplies(raw):raw;return pf(e)?s:'),
+    ('if(!r)return U3e(t,C3e(t,e),"tonight");', 'if(!r)return U3e(t,C3e(t,e),"tonight");const lastOrder=w(t).moments?.at(-1);if(lastOrder&&je(lastOrder.slot)===s&&remembersOrder(t,lastOrder))return de("accept",orderCallback(t,lastOrder),{},{});'),
     ('function cU(e,t){const n=e.economy.gold', 'function cU(e,t){if(t===personalDemand)e={...e,collectorNeg:{...e.collectorNeg,personalCredit:collectorPrice(e)}};const n=e.economy.gold'),
     ('return h.filter(d=>!c.has(d.id)&&d.open())','h.push({id:personalDemand,score:2,open:()=>collectorHeard(e)});return h.filter(d=>!c.has(d.id)&&d.open())'),
     ('function K0n(e){var t;', 'function K0n(e){if(e===personalDemand)return "Agree to receptive anal sex";var t;'),
@@ -70,7 +75,7 @@ HOOKS = [
     ('function Vge(e,t){if(!Ycn())', 'function Vge(e,t){t=wifeChoices(e,t);if(!Ycn())'),
     ('s=ax(o),r=zcn(o,t);return{...o,pendingEvent:',
      's=ax(o),r=zcn(o,t);if(wifeHasFloor(o)&&!t.barOrderAnswered&&at(o)==="taproom"&&'
-     '(P(t)==="intimate"||mt(P(t)))&&wifeAuthority(_e(o)).firm)return wifeResponds(o);return{...o,pendingEvent:'),
+     '(P(t)==="intimate"||mt(P(t)))&&wifeAuthority(_e(o)).firm)return wifeResponds(o,false);return{...o,pendingEvent:'),
     ('function hWe(e,t){var Ie,ge,Ne,ye;', 'function hWe(e,t){var Ie,ge,Ne,ye;if(husbandObjections.has(t)&&wifeHasFloor(e))return wifeResponds(e);'),
     ('if(e.pendingEvent.type==="patron_interrupt_refused"){const l=',
      'if(e.pendingEvent.type==="patron_interrupt_refused"){if(e.pendingEvent.barOrder)return answerWifeOrder(e,t);'

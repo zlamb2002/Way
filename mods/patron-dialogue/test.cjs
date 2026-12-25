@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -87,6 +87,32 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
      check(memory?.last===answer&&K(out)?.barOrderAnswered,"resolve "+answer);
      check(Ji(out)===(answer==="obey"?"clean_taproom":Ji(active)),"work "+answer);
      check(!hWe(out,"stop").pendingEvent,"no repeat");
+     const finished=Bt(out,"patron_satisfied",{playerWitnessed:true});
+     const moment=w(finished).moments?.at(-1);
+     check(moment?.dismissal?.tried && moment.answer==="watched","dismissal "+JSON.stringify(moment));
+     const callback=test.JZt(finished,moment,"called_out");
+     check(callback.includes("Robin")&&!callback.includes("did nothing"),"callback "+callback);
+     if(answer==="obey"){
+       check(callback.includes("missed a spot"),"cloth "+callback);
+       const spontaneous=Bt(mYe(shift,"bar_obey"),"patron_satisfied",{playerWitnessed:true});
+       const first=w(spontaneous).moments.at(-1);
+       check(!first.dismissal.tried&&test.JZt(spontaneous,first,"wondered").includes("good night"),"spontaneous order");
+       const restricted={...moment,raised:undefined,readAtTime:{...moment.readAtTime,restriction:100,restrictionClarity:100,encouragement:0}};
+       const confident={...finished,characters:{...finished.characters,[id]:{...w(finished),attributes:{...w(finished).attributes,confidence:90}}}};
+       check(test.AHe(confident,{...restricted,dismissal:undefined})==="called_out"&&test.AHe(confident,restricted)==="wondered","native confrontation");
+       const normal={...moment,dismissal:undefined};
+       check(test.JZt(finished,normal,"called_out").includes("You watched"),"ordinary moment");
+       check(!test.JZt(finished,{...moment,forced:true},"called_out").includes("missed a spot"),"forced");
+       check(!test.RHe(finished,"wondered",moment,finished.slot).some(c=>c.label.includes("Next time I step in")),"reply");
+       dt.getState().set({patronTone:"teasing"});
+       check(test.JZt(finished,moment,"tested").includes("spotless"),"teasing");
+       dt.getState().set({patronTone:"off"});
+       check(test.JZt(finished,moment,"wondered").includes("I meant it"),"off");
+       dt.getState().set({patronTone:"commanding"});
+       __ww.setState({state:finished});
+       __ww.getState().saveToSlot(2);
+       check(__ww.getState().loadFromSlot(2)&&w(__ww.getState().state).moments.at(-1).dismissal.tried,"saved dismissal");
+     }
      if(answer==="obey") {
        const worked=Uk(order,{type:"resolve_event",choiceId:"bar_obey"});
        check(worked.slot>order.slot&&w(worked).relationship.barOrders.streak===1,"work advances time");
