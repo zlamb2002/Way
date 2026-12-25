@@ -80,6 +80,14 @@ function tableTalk(state,guest,greeting) {
   if (!E3(state) || !socialWife(state,wife) || patronTone()==="off" ||
       Zu(state,"taproom")!=="openly" || !socialGuest(state,guest) || state.rescuePending) return state;
   if (greeting && guest.sex==="f") state=guestWelcome(state,guest);
+  const shared=roleHistory(wife);
+  if (greeting && approvedRegular(state,wife,guest) && memory.greetingNight!==night &&
+      (shared.partners.includes(guest.name)||state.player.borrowedApronNight===night)) {
+    const remark=state.player.borrowedApronNight===night ?
+      "“I recognize that ribbon. Are you looking after my table tonight?”" :
+      "“There you are. I was hoping we’d get a little time together again.”";
+    return j(saveTaproom(state,wife,{greetingNight:night}),guest.name+" smiles at you. "+remark);
+  }
   const regular=familiarGuest(state,guest.name);
   if (greeting && regular && me(state)==="taproom" && memory.greetingNight!==night) {
     const line=regular.count===1 ? "“Save me the seat near "+wife.name+", will you?”" :
@@ -108,7 +116,7 @@ function witnessedFlirt(state,ctx) {
   const night=je(start.slot);
   const witness=Object.values(start.characters).find(c=>c.id!==target.id && socialWife(start,c) &&
     ue(start,c.id)===ctx.room && !["passed_out","sleeping","asleep"].includes(c.currentTask));
-  if (!witness) return state;
+  if (!witness || (target.kind==="patron" && approvedRegular(start,witness,target.customer))) return state;
   const wife=state.characters[witness.id];
   if (!wife) return state;
   const memory=taproomMemory(wife);

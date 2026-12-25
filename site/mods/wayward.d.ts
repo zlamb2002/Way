@@ -699,6 +699,7 @@ export interface AlertHistoryEntry {
 	resolvedChoiceId?: string;
 }
 export interface PendingEvent {
+	roleOffer?: { kind: "interest" | "ribbon" | "introduce" | "date" | "private"; night: number; id?: string; name?: string };
 	barOrder?: "clean" | "space";
 	type: CustomerEventType | "wife_conversation" | "sex_scene" | "patron_interaction" | "elena_ask" | "situation_step" | "confrontation" | "outfit_reaction" | "back_room_interrupt" | "dishevelment" | "collector_visit" | "collector_briefing" | "patron_interrupt_refused" | "alert" | "leaving_confrontation" | "family_visit_moment" | "house_word_question" | "wife_walks_in" | "wife_hears" | "go_out" | "house_talk" | "who_goes";
 	alert?: Alert;
@@ -1259,6 +1260,15 @@ export interface WifeLatitude {
 	marital?: Record<string, LatitudeRead>;
 }
 export interface WifeRelationship {
+	readonly roleReversal?: {
+		stage: 0 | 1 | 2 | 3 | 4;
+		partners: string[];
+		answers: { night: number; kind: string; name?: string; answer: string }[];
+		night?: number;
+		closed?: boolean;
+		wear?: boolean;
+		lastReply?: { name: string; verb: string; slot: number; yes: boolean };
+	};
 	readonly initiativeNight?: number;
 	readonly taproom?: {
 		regulars: {name: string; night: number; count: number}[];
@@ -1409,6 +1419,7 @@ export interface PlayerMagic {
 	};
 }
 export interface Player {
+	borrowedApronNight?: number;
 	penisSize?: 0 | 1 | 2 | 3 | 4;
 	stats: CharacterStats;
 	age?: number;

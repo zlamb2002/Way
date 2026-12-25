@@ -43,3 +43,13 @@ The existing dominant threshold is Control above +0.3 or the latent dominant tra
 Once per shift, a comfortable, successful intimate meeting she initiated or advanced can raise Control through the normal affinity curve. Being watched can also raise Exhibition for a character with either public trait. Growth starts with the first qualifying meeting after updating an existing save.
 
 For a dominant adult wife, a visiting adult father or brother can qualify for this initiative when both Openness and Libido are at least 75. The game checks the active visit and her own family tree. A visitor must also be interested or curious and available. Normal comfort checks, individual decisions, boundaries and the 60% ceiling on taking the next step still apply.
+
+## Role reversal
+
+During service or last call, wait, greet, take orders or serve while both spouses are free in the taproom. An adult dominant wife can raise the subject after two qualifying meetings in her taproom memory. One regular on two nights or two different regulars both count. The interest threshold is 65, calculated as the mean of Libido and Openness plus ten times Control and five times each of Exhibition and Forbidden. SFW mode disables the invitations.
+
+The first conversation explores interest. On a later shift she offers her apron and ribbon. Wearing them changes regulars’ greetings for the shift. Keeping your own clothes also allows introductions. The player has no equipment screen, so this uses a temporary saved flag. “Not tonight” defers a decision until a later shift. Ending the arrangement stops future invitations for that spouse in the save.
+
+An available adult male regular must be drinking in the taproom and interested in company. The player can use the normal ask versions of Flirt, Hold hands and Kiss with eligible regulars. Their replies use the existing bond, charm and refusal rules. The wife recognizes agreed introductions and still reacts to other flirting.
+
+A mutual flirt can lead to a date on a later shift. A returned kiss can lead to a separate private invitation if the back room is clean and empty. Either party may stop at the kiss. Private encounters fade to black, update the bond and advance the tavern clock by up to ten minutes. The wife's relationship remembers the last 16 choices and up to 16 partners by name. No new images are required.

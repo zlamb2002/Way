@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -265,6 +265,61 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
      check(!choose({...g,customers:[{...guest,intent:"drink_only"}]}),"drink only");
    }
    check(!choose(relative("friend_of",45)),"same name, different link");
+   {
+   const role=g=>test.roleHistory(w(g));
+   const shiftFor=(base,offset,history)=>({...eager,slot:eager.slot+offset*1440,
+     tavern:{...eager.tavern,backRoomReady:true},player:base.player,bonds:base.bonds,
+     customers:[{...companion,arrivedAtSlot:eager.slot+offset*1440-10,stayTimer:80}],
+     characters:{...eager.characters,[id]:{...w(eager),busyUntilSlot:0,currentTask:"idle",
+       relationship:{...w(eager).relationship,roleReversal:history??role(base),
+         taproom:{...mem(eager),regulars:[{name:companion.name,count:2,night:1}]}}}}});
+   const offer=g=>test.wifeCallsAcrossBar(g,{type:"wait"});
+   const pick=(g,choice)=>Uk(g,{type:"resolve_event",choiceId:"role_"+choice});
+   const ask=offer(shiftFor(eager,0));
+   check(ask.pendingEvent?.roleOffer?.kind==="interest","interest "+JSON.stringify(test.Yvn(ask,id)));
+   check(!offer({...eager,customers:[]}).pendingEvent,"history required");
+   check(!offer(shiftFor(pick(ask,"stop"),1)).pendingEvent,"permanent opt out");
+   check(!offer(shiftFor(pick(ask,"later"),0)).pendingEvent,"cooldown");
+   const first=pick(ask,"yes");
+   const clothes=offer(shiftFor(first,1));
+   check(clothes.pendingEvent?.roleOffer.kind==="ribbon","second night");
+   check(role(pick(clothes,"skip")).stage===2,"clothing optional");
+   const worn=pick(clothes,"wear");
+   check(worn.player.borrowedApronNight===test.je(clothes.slot),"apron");
+   const invited=shiftFor(worn,2);
+   check(!offer({...invited,customers:[{...companion,kinPersonId:"vis"}]}).pendingEvent,"unrelated regular only");
+   check(test.qpn(invited,"kiss",player,{kind:"patron",name:"Robin"},"try")!==null,"only ask verbs");
+   check(!offer({...invited,rescuePending:{patronId:companion.id}}).pendingEvent,"rescue priority");
+   const introduction=offer(invited);
+   check(introduction.pendingEvent?.roleOffer?.kind==="introduce","introduction "+test.qpn(introduction,"flirt",player,{kind:"patron",name:"Robin"},"ask"));
+   try {
+     Math.random=()=>.999;
+     const no=pick(introduction,"meet");
+     check(role(no).partners.length===0 && role(no).lastReply?.yes===false,"guest declines");
+     Math.random=()=>0;
+     const met=pick(introduction,"meet");
+     check(role(met).stage===3 && !mem(met).objections,"reciprocated");
+     const date=offer(shiftFor(met,3));
+     check(date.pendingEvent?.roleOffer?.kind==="date","date "+JSON.stringify(role(date)));
+     const closedRoom=pick({...date,tavern:{...date.tavern,backRoomReady:false}},"date");
+     check(!closedRoom.pendingEvent?.roleOffer,"room must be ready");
+     const alone=pick(date,"date");
+     check(alone.pendingEvent?.roleOffer?.kind==="private","separate consent "+JSON.stringify(alone.log.slice(-2)));
+     __ww.setState({state:alone});
+     __ww.getState().saveToSlot(3);
+     check(__ww.getState().loadFromSlot(3)&&__ww.getState().state.pendingEvent?.roleOffer?.kind==="private","saved invite");
+     window.pendingRoleSample=alone;
+     Math.random=()=>.999;
+     check(role(pick(alone,"oral")).lastReply.yes===false,"patron declines further intimacy");
+     Math.random=()=>0;
+     check(role(pick(alone,"kiss")).stage===3,"kiss only");
+     check(role(pick({...alone,customers:[]},"oral")).stage===3,"guest departed");
+     for(const option of ["oral","anal"]){
+       const done=pick(alone,option);
+       check(done.slot>alone.slot && role(done).stage===4&&role(done).answers.at(-1).answer===option,"established "+option);
+     }
+   } finally { Math.random=savedRandom; }
+   }
    const seen=B9(room,flirt);
    check(mem(seen).objections===1&&w(seen).relationship.trust<w(floor).relationship.trust,"loyalty "+JSON.stringify(seen.log.slice(-2)));
    check(mem(B9(seen,flirt)).objections===1,"no stacking");
@@ -298,6 +353,13 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.evaluate(()=>__ww.setState({started:true}));
  await page.waitForTimeout(300);
  if(await page.getByText("Skip",{exact:true}).count())await page.getByText("Skip",{exact:true}).click();
+ await page.evaluate(()=>__ww.setState({state:window.pendingRoleSample}));
+ await page.waitForTimeout(250);
+ if(await page.getByText("Skip",{exact:true}).count())await page.getByText("Skip",{exact:true}).click();
+ await page.waitForTimeout(900);
+ await page.getByRole("button",{name:/Just the kiss/}).first().click();
+ await page.waitForFunction(()=>test.roleHistory(test.w(__ww.getState().state)).answers.at(-1)?.answer==="kiss");
+ if(!await page.evaluate(()=>test.roleHistory(test.w(__ww.getState().state)).answers.at(-1).answer==="kiss")) throw Error("mobile choice");
  await page.getByTitle("Menu",{exact:true}).first().click();
  await page.getByRole("button",{name:"Settings",exact:true}).first().click();
  await page.getByLabel("Your penis size").selectOption("4");

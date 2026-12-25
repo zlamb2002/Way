@@ -5,6 +5,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('function mYe(e,t){var a,i;if(!e.pendingEvent)return e;',
+     'function mYe(e,t){var a,i;if(!e.pendingEvent)return e;if(e.pendingEvent.roleOffer)return answerRole(e,t);'),
+    ('t.leansOn&&!Wm(l)&&!Wm(c)?','t.leansOn&&!Wm(l)&&!Wm(c)&&!sharedVerb(d)?'),
+    ('dDe(e.t,e.a)||(t+=E8t)','dDe(e.t,e.a)||sharedVerb(e)||(t+=E8t)'),
+    ('const _=Kpn(d);let y=l.effect(d,_);','const _=Kpn(d);let y=rememberReply(l.effect(d,_),d,_);'),
     ('h.standingCut=b-(h.openness+h.latents+y);const S=',
      'h.standingCut=b-(h.openness+h.latents+y);const bonus=initiativeBonus(e,t,n,o);if(bonus)h.initiative=bonus;const S='),
     ('function s4t(e,t,n,o){if(ee.indexOf(P(e))',
@@ -99,7 +104,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

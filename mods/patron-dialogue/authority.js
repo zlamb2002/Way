@@ -114,7 +114,8 @@ function answerWifeOrder(state, choice) {
 // an active choice, urgent alert, ongoing job or the end of a scene.
 function wifeCallsAcrossBar(state, action) {
   const partner = K(state);
-  if (!partner || !["wait","greet","serve","take_order"].includes(action.type) ||
+  if (!partner) return roleOffer(state,action);
+  if (!["wait","greet","serve","take_order"].includes(action.type) ||
       state.gameOver || state.pendingEvent || state.errandSession || state.alertQueue?.length ||
       Ji(state) || partner.playerEngaged || partner.barOrderAnswered || partner.afterglow ||
       partner.privateAsk || partner.askOfYou || partner.lookToYou || partner.characterId!==state.primaryCharacterId ||
