@@ -59,7 +59,7 @@ function guestTurn(state) {
 }
 
 function willingCompany(state,wife,guest) {
-  return socialWife(state,wife) && socialGuest(state,guest) && !guest.kinFemale &&
+  return socialWife(state,wife) && initiativeGuest(state,wife,guest) && !guest.kinFemale &&
     !guest.isCollector && !guest.husband && !tw(guest) && !state.rescuePending &&
     !["angry","annoyed"].includes(guest.mood) && guest.forceDecidedTonight!=="trouble" &&
     ["interested","flirt_curious"].includes(guest.intent) && uf(wife)<70 &&
@@ -101,14 +101,14 @@ function takeInitiative(state,guest) {
       ["“Watch closely, husband. I’m the one asking him to stay.”",
        "“I want "+guest.name+"’s company tonight. You can have my share of the chores.”",
        "“There’s that look again. I could have waited until you left, but I wanted you to see me choose him.”"];
-    const line=Gn(next,lines);
+    const line=initiativeLine(next,guest,lines);
     next=Zo(j(next,w(next).name+" catches your eye. "+line),YZ(line));
   }
   return {state:next,event:null};
 }
 
 function enjoyedMeeting(state,scene,guest,end) {
-  return socialWife(state,w(state)) && socialGuest(state,guest) &&
+  return socialWife(state,w(state)) && initiativeGuest(state,w(state),guest) &&
     ["patron_climax","patron_satisfied","patron_satisfied_chat"].includes(end) &&
     !scene.wasPressuredIntoStage && !scene.hasBeenRefused && !scene.pretextOblivious &&
     scene.coercedSinceSlot==null && !(scene.pressureLevel>0) && !state.rescuePending &&

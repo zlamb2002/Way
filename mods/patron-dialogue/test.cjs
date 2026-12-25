@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -219,6 +219,52 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    const troubled=g=>({...g,characters:{...g.characters,[id]:{...w(g),propositionPressure:{distressed:90}}}});
    check(!ask.available(troubled(willing))&&ask.available(troubled(standard)),"backup popup");
    check(w(visit(willing,companion)).propositionPressure?.distressed===0,"comfortable meeting");
+   const {initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t}=test;
+   const combined=["latent_dominant","likes_cheating","enjoys_making_him_jealous","latent_exhibitionist","public_thrill_seeker"];
+   const bold=withTraits(1.5,combined);
+   const eager={...willing,characters:{...bold.characters,[id]:{...w(bold),
+     attributes:{...w(bold).attributes,openness:90,libido:90}}}};
+   check([.3,.8,1.1,1.6,1.9].every((x,i)=>initiativeProfile(w(withTraits(x))).level===i),"control tiers");
+   check(approachWeight(eager)>approachWeight(willing)&&initiativeProfile(w(eager)).synergy===10,"traits reinforce");
+   const grow=visit(eager,companion,{elenaInitiated:true});
+   check(w(grow).affinities.dominance>1.5 && w(grow).relationship.initiativeNight===test.je(eager.slot),"growth");
+   const repeatGrowth=visit({...eager,characters:grow.characters},companion,{elenaInitiated:true});
+   check(w(repeatGrowth).affinities.dominance===w(grow).affinities.dominance,"one gain per shift");
+   check(!w(visit(eager,companion,{elenaInitiated:true,pressureLevel:20})).relationship.initiativeNight,"no pressure growth");
+   __ww.setState({state:grow});
+   __ww.getState().saveToSlot(3);
+   check(__ww.getState().loadFromSlot(3)&&w(__ww.getState().state).relationship.initiativeNight===test.je(eager.slot),"growth persists");
+   function relative(kind,age,openness=90,libido=90){
+     const person={id:"vis",name:"Rowan",belief:{rung:"nothing",sinceDay:0},warmth:50,strictness:30,lives:"same_town",past:"good",presence:0.3,regard:30,circle:1,age,sex:"m",alive:true,generation:kind==="parent_of"?-1:0,attributes:w(eager).attributes};
+     const circle={of:id,home:"same_town",persons:[person],links:[{kind,from:"person:vis",to:"char:"+id}]};
+     const g=KIN_SYNC({...eager,customers:[],circles:{[id]:circle},characters:{...eager.characters,[id]:{...w(eager),
+       attributes:{...w(eager).attributes,openness,libido}}},
+       visitingPeople:[{personId:"vis",of:id,arrivedSlot:eager.slot,leaveAtSlot:eager.slot+120}]});
+     return {...g,customers:g.customers.map(p=>({...p,intent:"interested",status:"drinking",charm:85,boldness:70,chemistry:95,patronType:"regular"}))};
+   }
+   const choose=g=>assertiveApproach(g,test.s3e(g));
+   for(const kind of ["parent_of","sibling_of"]){
+     const g=relative(kind,kind==="parent_of"?55:28), guest=choose(g);
+     check(guest?.kinPersonId==="vis","eligible visitor "+kind);
+     const seated=move.execute(g,test.s3e(g)).state;
+     check(K(seated)?.elenaInitiated && K(seated).customerId===guest.id,"initiates with "+kind);
+     const scene={...encounter,customerName:guest.name,customerId:guest.id,elenaInitiated:true};
+     check(DL(scene,guest,w(g),g).terms.initiative>0,"escalation "+kind);
+     const ready=or({...scene,elenaComfort:95},"rubbing_patron");
+     ready.contact={...ready.contact,minutesAtAct:test.BRe("rubbing_patron",w(g))};
+     const poised={...g,patronRecords:[{...guest,visitCount:9,maxStageReached:"intimate",chemistry:95}],activeScene:{patron:ready},characters:{...g.characters,[id]:{...w(g),
+       stats:{...w(g).stats,arousal:95},attributes:{...w(g).attributes,confidence:95,openness:98,loyalty:5,caution:5,libido:98,sexLove:5}}}};
+     try {
+       Math.random=()=>0;
+       const decision=test.EC(poised,ready,guest);
+       check(decision?.target==="sex_patron","native escalation "+kind+" "+JSON.stringify(test.h2(poised,ready,"sex_patron",{selfInitiated:60})));
+       check(!s4t(ready,guest,w(g),{...g,visitingPeople:[]}),"expired visit");
+     } finally { Math.random=savedRandom; }
+     check(!choose(relative(kind,17))&&!choose(relative(kind,45,74))&&!choose(relative(kind,45,90,74)),"age and trait boundaries");
+     check(!choose({...g,visitingPeople:[]})&&!choose({...g,customers:[{...guest,kinOf:"other"}]}),"unrelated or expired");
+     check(!choose({...g,customers:[{...guest,intent:"drink_only"}]}),"drink only");
+   }
+   check(!choose(relative("friend_of",45)),"same name, different link");
    const seen=B9(room,flirt);
    check(mem(seen).objections===1&&w(seen).relationship.trust<w(floor).relationship.trust,"loyalty "+JSON.stringify(seen.log.slice(-2)));
    check(mem(B9(seen,flirt)).objections===1,"no stacking");

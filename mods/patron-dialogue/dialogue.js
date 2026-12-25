@@ -26,6 +26,7 @@ function patronToneControl(settings) {
 
 // Keep a per-wife rotation without drawing from the simulation's RNG.
 function patronTaunt(state, encounter, patron, location) {
+  state = learnInitiative(state,encounter,patron);
   const previous = state;
   state = patronMemory(state,encounter,patron);
   const before = state;

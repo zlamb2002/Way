@@ -35,3 +35,11 @@ Edit social.js for these rules and rerun the installer above. Existing saves sta
 Adult female patrons visiting without a husband can show interest at greeting. The usual Flirt, Hold hands and Kiss actions use the game's relationship rolls in ask mode. While drinking, they can flirt with an available interested guest. If he reciprocates, she may ask for a kiss at least eight minutes later. A refusal ends her pursuit for that visit. These encounters use the ordinary social verbs and do not start the wife-specific scene engine.
 
 Dominant adult wives give more weight to approaching a patron and can approach even with low openness. Interested company gets a warm reception and a 28-point willingness bonus on comfortable requests without a hard boundary. The game still checks the individual request. A well-received meeting no longer adds distress from its stage alone. The general request for backup no longer fires for dominant wives. Specific fear, withdrawal and rescue events still work. Resolve any prompt already open when loading an older save.
+
+## Initiative and growth
+
+The existing dominant threshold is Control above +0.3 or the latent dominant trait. Higher tiers begin above +1, +1.4 and +1.8 on the native −2 to +2 scale. Control increases approach weight and her chance of taking the next step. Each pair among latent dominant, likes cheating, enjoys making him jealous, latent exhibitionist and public thrill seeker adds to her interest. Jealousy matters more when the player is watching. Exhibition and public thrill seeking matter more in the taproom.
+
+Once per shift, a comfortable, successful intimate meeting she initiated or advanced can raise Control through the normal affinity curve. Being watched can also raise Exhibition for a character with either public trait. Growth starts with the first qualifying meeting after updating an existing save.
+
+For a dominant adult wife, a visiting adult father or brother can qualify for this initiative when both Openness and Libido are at least 75. The game checks the active visit and her own family tree. A visitor must also be interested or curious and available. Normal comfort checks, individual decisions, boundaries and the 60% ceiling on taking the next step still apply.
