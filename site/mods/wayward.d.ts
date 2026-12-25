@@ -622,6 +622,12 @@ export interface Telling {
 export type SexSceneType = "kissing" | "bold_touch" | "groping" | "grinding" | "lap_dance" | "thigh_job" | "handjob" | "rubbing_her" | "fingering" | "mutual_touching" | "blowjob" | "deepthroat" | "cunnilingus" | "face_sitting" | "sixty_nine" | "breast_worship" | "titfuck" | "sex" | "riding" | "standing_sex" | "sex_rough" | "anal_fingering" | "anal";
 export type TouchPlace = "hand" | "arm" | "shoulder" | "face" | "waist" | "thigh" | "belly" | "backside" | "breasts";
 export interface ActiveSexScene {
+	rolePartner?: boolean;
+	partnerName?: string;
+	playerFinished?: boolean;
+	sharedMinutes?: number;
+	switchDeclined?: boolean;
+	note?: string;
 	characterId: CharacterId;
 	contact: SceneAct<SexSceneType, TouchPlace> & {
 		act: SexSceneType;

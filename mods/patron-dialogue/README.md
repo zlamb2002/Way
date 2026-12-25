@@ -52,7 +52,7 @@ The first conversation explores interest. On a later shift she offers her apron 
 
 An available adult male regular must be drinking in the taproom and interested in company. The player can use the normal ask versions of Flirt, Hold hands and Kiss with eligible regulars. Their replies use the existing bond, charm and refusal rules. The wife recognizes agreed introductions and still reacts to other flirting.
 
-A mutual flirt can lead to a date on a later shift. A returned kiss can lead to a separate private invitation if the back room is clean and empty. Either party may stop at the kiss. Private encounters fade to black, update the bond and advance the tavern clock by up to ten minutes. The wife's relationship remembers the last 16 choices and up to 16 partners by name. No new images are required.
+A mutual flirt can lead to a date on a later shift. A returned kiss can lead to a separate private invitation if the back room is clean and empty. Either party may stop at the kiss. If both agree, oral or receptive anal sex opens the scene panel with separate pleasure bars. Choose a pace, focus on yourself, take a break, or request a change. If he declines, the option disappears for that scene. Each turn takes one tavern minute, with a 30-minute limit. Stop immediately to return to the bar. Time spent together updates your bond with him. Save and resume from the scene menu. The wife's relationship remembers the last 16 choices and up to 16 partners by name. No new images are required.
 
 ## Taproom preference
 

@@ -5,6 +5,18 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ("function wCe(e,t){if(t.isCollector", "function wCe(e,t){if(Oe(e)?.rolePartner&&Oe(e).characterId===t.id)return null;if(t.isCollector"),
+    ('function Il(e){const t=Oe(e),n=e.phase', 'function Il(e){if(Oe(e)?.rolePartner)return partnerMenu(e,Oe(e));const t=Oe(e),n=e.phase'),
+    ('function $Le(e,t){var $,O,M;', 'function $Le(e,t){if(Oe(e)?.rolePartner)return partnerAction(e,t);var $,O,M;'),
+    ('function GN(e,t){const n=Oe(e),', 'function GN(e,t){if(Oe(e)?.rolePartner)return endPartnerScene(e,Oe(e),t);const n=Oe(e),'),
+    ('function il(e){const t=e.activeScene;if(!t)return mce;',
+     'function il(e){const t=e.activeScene;if(!t)return mce;if(t.sex?.rolePartner)return{him:true,women:new Set,men:new Set([t.sex.characterId])};'),
+    ('if(t.type==="scene_action")return Rt(e,', 'if(t.type==="scene_action")return Oe(e)?.rolePartner?$Le(e,t.actionId):Rt(e,'),
+    ('He=ge||Ie?i.name:Ne?', 'He=ge&&I?.rolePartner?I.partnerName:ge||Ie?i.name:Ne?'),
+    ('label:"Her",value:mn(I)', 'label:I.rolePartner?I.partnerName:"Her",value:mn(I)'),
+    ('ge&&u.jsx(O$n,{})','ge&&!I?.rolePartner&&u.jsx(O$n,{})'),
+    ('ge&&u.jsx(ZE,{slot:"scene-menu"', 'ge&&!I?.rolePartner&&u.jsx(ZE,{slot:"scene-menu"'),
+
     ('return qM(h+U+F+te)}function VV(', 'return qM(h+floorVisibility(e,n,o,U+F+te))}function VV('),
     ('if(!h&&r.by==="him"&&!r.answered){const x=q4t(a,s,r.room,c);',
      'if(!h&&r.by==="him"&&!r.answered){if(prefersFloor(a,s))return declinePrivateRoom(a,s,r);const x=q4t(a,s,r.room,c);'),
@@ -112,7 +124,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -347,8 +347,46 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
      check(role(pick(alone,"kiss")).stage===3,"kiss only");
      check(role(pick({...alone,customers:[]},"oral")).stage===3,"guest departed");
      for(const option of ["oral","anal"]){
-       const done=pick(alone,option);
-       check(done.slot>alone.slot && role(done).stage===4&&role(done).answers.at(-1).answer===option,"established "+option);
+       const start=pick(alone,option);
+       const turn=(g,id)=>Uk(g,{type:"scene_action",actionId:"partner_"+id});
+       const scene=g=>g.activeScene?.sex;
+       const contact=g=>scene(g)?.contact;
+       const partner=start.customers.find(c=>c.id===scene(start)?.characterId);
+       check(scene(start)?.rolePartner && partner && start.pendingEvent.type==="sex_scene","interactive "+option);
+       check(test.il(start).men.has(partner.id)&&!test.il(start).women.has(id),"correct participants");
+       check(contact(start).act===(option==="oral"?"blowjob":"anal"),"act");
+       check(role(start).stage===4&&role(start).answers.at(-1).answer===option,"established "+option);
+       const stopped=turn(start,"stop");
+       check(!scene(stopped)&&test.Qe(stopped)==="taproom"&&test.ue(stopped,partner.id)==="taproom","return");
+       const tick=turn(start,"steady");
+       check(scene(tick),"tick ended "+JSON.stringify([tick.log.slice(-3),tick.pendingEvent?.type,tick.alertQueue?.length,test.Qe(tick),test.ue(tick,partner.id),tick.customers.find(c=>c.id===partner.id)?.status]));
+       check(tick.slot===start.slot+1&&test.Pm(scene(tick))>15&&test.mn(scene(tick))>15,"tick "+JSON.stringify([tick.slot,start.slot,scene(tick)]));
+       check(test.mn(scene(turn(start,"slow")))<test.mn(scene(turn(start,"fast"))),"pace");
+       check(test.mn(scene(turn(start,"pause")))===15,"pause");
+       check(!scene(turn({...start,customers:[]},"steady")),"gone");
+       const limit={...start,activeScene:{...start.activeScene,sex:{...scene(start),startedAtSlot:start.slot-29}}};
+       check(!scene(turn(limit,"pause")),"time limit");
+       test.dt.getState().set({sfwMode:true});
+       check(!scene(turn(start,"steady")),"safe mode interrupts scene");
+       test.dt.getState().set({sfwMode:false});
+       Math.random=()=>.999;
+       const refusal=turn(tick,"switch");
+       check(scene(refusal)?.switchDeclined&&contact(refusal).act===contact(tick).act&&
+         !refusal.pendingEvent.choices.some(c=>c.id==="partner_switch"),"switch refusal");
+       Math.random=()=>0;
+       const changed=turn(tick,"switch");
+       check(contact(changed).act!==contact(tick).act,"switch");
+       __ww.setState({state:tick});
+       __ww.getState().saveToSlot(3);
+       check(__ww.getState().loadFromSlot(3)&&contact(__ww.getState().state)?.minutesAtAct===1,"save during scene");
+       const loaded=__ww.getState().state;
+       if(option==="anal") window.partnerSample=loaded;
+       let finish=loaded;
+       for(let i=0;i<25&&scene(finish)&&test.mn(scene(finish))<100;i++)
+         finish=turn(finish,scene(finish).playerFinished?"fast":"focus");
+       check(scene(finish)?.playerFinished&&test.mn(scene(finish))===100,"shared progression "+JSON.stringify([scene(finish),finish.log.slice(-2)]));
+       check(finish.player.climaxSlots?.length&&finish.customers.find(c=>c.id===partner.id).climaxSlots?.length,"climax history");
+       check(!scene(turn(finish,"end")),"finish cleanup");
      }
    } finally { Math.random=savedRandom; }
    }
@@ -392,6 +430,17 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.getByRole("button",{name:/Just the kiss/}).first().click();
  await page.waitForFunction(()=>test.roleHistory(test.w(__ww.getState().state)).answers.at(-1)?.answer==="kiss");
  if(!await page.evaluate(()=>test.roleHistory(test.w(__ww.getState().state)).answers.at(-1).answer==="kiss")) throw Error("mobile choice");
+ await page.evaluate(()=>{window.beforePartner=__ww.getState().state;__ww.setState({state:window.partnerSample})});
+ await page.waitForTimeout(900);
+ await page.getByRole("button",{name:/Keep going/i}).first().click();
+ await page.waitForFunction(()=>__ww.getState().state.activeScene?.sex?.contact.minutesAtAct===2);
+ await page.waitForTimeout(900);
+ await page.getByRole("button",{name:/Stop now/i}).first().click();
+ await page.waitForFunction(()=>!__ww.getState().state.activeScene?.sex);
+ await page.waitForTimeout(300);
+ await page.evaluate(()=>__ww.setState({state:window.beforePartner}));
+ await page.waitForTimeout(300);
+ if(await page.getByText("Skip",{exact:true}).count())await page.getByText("Skip",{exact:true}).click();
  await page.getByTitle("Menu",{exact:true}).first().click();
  await page.getByRole("button",{name:"Settings",exact:true}).first().click();
  await page.getByLabel("Your penis size").selectOption("4");

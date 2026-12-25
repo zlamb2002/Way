@@ -29,6 +29,10 @@ function approvedRegular(state,wife,p) {
 
 // Only the ask versions of these social verbs become available.
 function sharedVerb(ctx) {
+  const scene=Oe(ctx.state);
+  if (scene?.rolePartner && ctx.room==="back_room" && ctx.verb.id==="kiss")
+    return ctx.a.kind==="player" && ctx.t.kind==="patron" && ctx.mode==="ask" &&
+      ctx.t.customer.id===scene.characterId && !!partnerPresent(ctx.state,scene);
   return ctx.a.kind==="player" && ctx.t.kind==="patron" && ctx.mode==="ask" &&
     ctx.room==="taproom" && E3(ctx.state) && ["flirt","hold_hand","kiss"].includes(ctx.verb.id) &&
     approvedRegular(ctx.state,w(ctx.state),ctx.t.customer);
@@ -143,8 +147,8 @@ function answerRole(state,choice) {
   if (!date || !yes || next.pendingEvent || !roleRoom(next,p.id)) return _n(next);
   return rolePanel(next,"private",p,
     "Would you like to ask "+p.name+" to go further? You could take my place with him in the back room.",
-    [["oral","Offer oral sex","If he agrees, spend up to ten minutes together. Fade to black."],
-     ["anal","Choose receptive anal sex","If he agrees, spend up to ten minutes together. Fade to black."],
+    [["oral","Offer oral sex","Start an interactive scene if he agrees. Stop at any time."],
+     ["anal","Choose receptive anal sex","Start an interactive scene if he agrees. Stop at any time."],
      ["kiss","Just the kiss","Return to the bar."],["stop","End the arrangement","Stop these invitations."]]);
 }
 
@@ -161,14 +165,7 @@ function privateDate(state,p,offer,answer) {
   const act=answer==="oral"?"oral sex":"receptive anal sex";
   let next=recordRoleAnswer(state,offer,answer,{stage:4,lastReply:{
     name:p.name,verb:answer,slot:state.slot,yes:true}});
-  next=Ql(next,ref,st,{familiarity:3,romance:2,desire:2});
   next=j(next,"You and "+p.name+" agree on "+act+" and slip into the back room. The door closes behind you.");
   next=is(is(next,xe,"back_room"),p.id,"back_room");
-  for (let i=0;i<10 && E3(next) && !next.gameOver && !next.pendingEvent &&
-       !next.rescuePending && !next.alertQueue?.length &&
-       ue(next,p.id)==="back_room" && Qe(next)==="back_room";i++) next=_n(next);
-  if (ue(next,p.id)==="back_room" && next.customers.some(c=>c.id===p.id && c.status!=="gone"))
-    next=is(next,p.id,"taproom");
-  if (Qe(next)==="back_room") next=is(next,xe,"taproom");
-  return next;
+  return startPartnerScene(next,p,answer);
 }
