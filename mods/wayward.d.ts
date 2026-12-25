@@ -2346,6 +2346,7 @@ export type CharacterId = string & {
 };
 export type Character = Wife;
 export interface Wife extends WifeDay, WifeDress, WifeBody, WifeMind, WifeAndMen, WifeMemory {
+	staffDuty?: "auto" | "floor" | "clean" | "cook";
 	id?: CharacterId;
 	name: string;
 	archetypeId?: string;
@@ -3031,6 +3032,13 @@ export type PlayerAction = {
 	until?: "needed";
 }
  | {
+	type: "staff_recruit";
+	pick: { id: string; role: "child" | "sibling" | "childhood_friend" | "employee" };
+} | {
+	type: "staff_duty";
+	member: CharacterId;
+	duty: "auto" | "floor" | "clean" | "cook";
+} | {
 	type: "set_free_will";
 	group: FreeWillGroup;
 	on: boolean;
