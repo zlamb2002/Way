@@ -67,6 +67,15 @@ function publicRemark(state,guest,location) {
     "“If you’re wondering who’s in charge here, watch how quickly my husband finds a table to wipe.”",
     "“When he says ‘our tavern,’ he means I decide and he fetches the drinks.”"
   ];
+  if (floorLevel(wife)===3 && floorAudience(state,wife,guest).length) {
+    if (patronTone()==="teasing") lines.unshift(
+      "“They’ve moved the stools round to face us, love. You might as well sell tickets.”",
+      "“I think my husband’s forgotten whose round it is. Can you blame him?”");
+    else lines.unshift(
+      "“Husband, take the orders. If anyone wants my company, they can come and ask me here.”",
+      "“Leave that chair free. I’m choosing my next dance partner, and you’re still on duty.”",
+      "“You can put the key away, husband. I’ve got the best table in the house.”");
+  }
   const line=lines[memory.remarks%lines.length];
   const text=wife.name+" turns to the next table. "+line+" "+audience[0].name+" looks down into a cup to hide a grin.";
   return {text,state:saveTaproom(state,wife,{remarks:memory.remarks+1,remarkNight:night,

@@ -53,3 +53,11 @@ The first conversation explores interest. On a later shift she offers her apron 
 An available adult male regular must be drinking in the taproom and interested in company. The player can use the normal ask versions of Flirt, Hold hands and Kiss with eligible regulars. Their replies use the existing bond, charm and refusal rules. The wife recognizes agreed introductions and still reacts to other flirting.
 
 A mutual flirt can lead to a date on a later shift. A returned kiss can lead to a separate private invitation if the back room is clean and empty. Either party may stop at the kiss. Private encounters fade to black, update the bond and advance the tavern clock by up to ten minutes. The wife's relationship remembers the last 16 choices and up to 16 partners by name. No new images are required.
+
+## Taproom preference
+
+A dominant adult wife can get used to attention during service. Each shift counts once if a comfortable interaction reaches flirting or beyond, ends well and has at least one other adult patron watching in the taproom. The player alone does not count. The game saves progress per spouse and starts older saves at zero.
+
+After two qualifying shifts, Openness of 60 or an existing exhibition preference can make her choose the floor over an ordinary invitation to move somewhere private. After four she generally prefers the taproom, with more public approaches, less audience pressure and new remarks. The game still tracks real witnesses, reputation and gossip. Guests interested in her company receive more chances to notice her between encounters.
+
+A discretion agreement, distress, coercion, a prior refusal, rescue, a paid deal or an existing private scene excludes the new public preference. Choosing a location does not grant permission for an act or automatically add onlookers to the encounter. The regular willingness and interruption checks still apply.

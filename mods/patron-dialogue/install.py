@@ -5,6 +5,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('return qM(h+U+F+te)}function VV(', 'return qM(h+floorVisibility(e,n,o,U+F+te))}function VV('),
+    ('if(!h&&r.by==="him"&&!r.answered){const x=q4t(a,s,r.room,c);',
+     'if(!h&&r.by==="him"&&!r.answered){if(prefersFloor(a,s))return declinePrivateRoom(a,s,r);const x=q4t(a,s,r.room,c);'),
+    ('const r=zV(e,n,t).mortifying&&!wf(_e(e))||Mlt(e,t,n,s);',
+     'const r=zV(e,n,t).mortifying&&!wf(_e(e))&&!prefersFloor(e,t)||Mlt(e,t,n,s);'),
+    ('if(!zV(e,nGt(t),t).mortifying)return{state:e};',
+     'if(prefersFloor(e,t)||!zV(e,nGt(t),t).mortifying)return{state:e};'),
+    ('o*n.allureMultiplier*Ghn(Cte(e,t))','o*n.allureMultiplier*Ghn(Cte(e,t))*floorAttention(e,t)'),
     ('function mYe(e,t){var a,i;if(!e.pendingEvent)return e;',
      'function mYe(e,t){var a,i;if(!e.pendingEvent)return e;if(e.pendingEvent.roleOffer)return answerRole(e,t);'),
     ('t.leansOn&&!Wm(l)&&!Wm(c)?','t.leansOn&&!Wm(l)&&!Wm(c)&&!sharedVerb(d)?'),
@@ -104,7 +112,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

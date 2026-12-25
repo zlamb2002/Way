@@ -1271,6 +1271,8 @@ export interface WifeRelationship {
 	};
 	readonly initiativeNight?: number;
 	readonly taproom?: {
+		floorNights?: number;
+		floorNight?: number;
 		regulars: {name: string; night: number; count: number}[];
 		heard: string[];
 		remarks: number;

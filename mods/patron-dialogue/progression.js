@@ -36,7 +36,10 @@ function approachWeight(state) {
   if (!socialWife(state,wife)) return 1;
   const {level,synergy,show,jealous}=initiativeProfile(wife);
   const audience=Zu(state,"taproom")==="openly";
-  return 2+(level-1)*.35+synergy*.12+(audience && jealous ? .6 : 0)+show*.15;
+  const floor=floorLevel(wife)>1 && !K(state) && state.customers.some(p=>
+    p.status==="drinking" && !p.hadInteractionThisVisit && floorAudience(state,wife,p).length)
+    ? floorLevel(wife)-1 : 0;
+  return 2+floor*.6+(level-1)*.35+synergy*.12+(audience && jealous ? .6 : 0)+show*.15;
 }
 
 function initiativeBonus(scene,guest,person,state) {

@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -154,6 +154,38 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    const crowd=Zi({...active,characters:{...active.characters,[id]:{...w(active),
      attributes:{...w(active).attributes,confidence:95,openness:95}}}},witness,"taproom");
    const settle=(g,seen=true)=>Bt({...g,activeScene:{patron:encounter},pendingEvent:null},"patron_satisfied",{playerWitnessed:seen});
+   {
+     const {prefersFloor,KV,Kin,floorAttention}=test;
+     const guest={...patron,intent:"interested",mood:"neutral"};
+     const floorGame={...crowd,customers:[guest,witness],tavern:{...crowd.tavern,backRoomReady:true}};
+     const evening=g=>({...floorGame,slot:g.slot+1440,day:(g.day??1)+1,characters:g.characters});
+     const settleFloor=g=>Bt({...g,activeScene:{patron:or(encounter,"flirting")},pendingEvent:null},"patron_satisfied",{playerWitnessed:true});
+     const first=settleFloor(floorGame);
+     check(mem(first).floorNights===1,"first witnessed evening "+JSON.stringify(mem(first)));
+     check(mem(settleFloor(first)).floorNights===1,"once per evening");
+     const second=settleFloor(evening(first)), third=settleFloor(evening(second)), fourth=settleFloor(evening(third));
+     check(mem(fourth).floorNights===4,"four evenings");
+     const mature=evening(fourth);
+     check(test.approachWeight({...mature,activeScene:{}})>test.approachWeight({...floorGame,activeScene:{}}),"more public approaches");
+     const pressure=g=>KV(g,"sex_vaginal",{activeCustomerId:guest.id},w(g));
+     check(pressure(mature)<pressure(floorGame),"visibility "+pressure(mature)+" vs "+pressure(floorGame));
+     check(prefersFloor(mature,K(mature)) && Kin(mature,K(mature),"sex_vaginal").where==="here","prefer floor");
+     const decline=CN(mature,{room:"back_room",by:"him"}).state;
+     check(K(decline)?.backRoomProposedThisInteraction && !K(decline).privateAsk &&
+       decline.log.some(x=>x.text.includes("staying right here")),"private invitation");
+     check(floorAttention({...mature,activeScene:{}},guest)===1.5 && floorAttention(mature,guest)===1,"attention");
+     check(!mem(settleFloor({...floorGame,customers:[guest]})).floorNights,"no witnesses");
+     check(!mem(settleFloor(is(floorGame,witness.id,"kitchen"))).floorNights,"different room");
+     const uneasy={...mature,characters:{...mature.characters,[id]:{...w(mature),feelings:[{emotion:"guilt",intensity:77}]}}};
+     check(!prefersFloor(uneasy,K(uneasy)),"high distress blocks public preference");
+     const risky={...encounter,wasPressuredIntoStage:true};
+     check(!prefersFloor(mature,risky)&&!mem(Bt({...floorGame,activeScene:{patron:risky}},"patron_satisfied")).floorNights,"pressure");
+     const discrete={...mature,characters:{...mature.characters,[id]:{...w(mature),discreetWord:{day:1}}}};
+     check(!prefersFloor(discrete,K(discrete)),"discretion");
+     __ww.setState({state:mature});
+     __ww.getState().saveToSlot(3);
+     check(__ww.getState().loadFromSlot(3)&&mem(__ww.getState().state).floorNights===4,"floor memory persisted");
+   }
    const publicEnd=settle(crowd);
    check(mem(publicEnd).heard.includes("Jasper")&&publicEnd.log.some(x=>x.text.includes("hide a grin")),"public "+JSON.stringify(mem(publicEnd)));
    check(mem(settle(publicEnd)).remarks===1,"no repeated embarrassment");
