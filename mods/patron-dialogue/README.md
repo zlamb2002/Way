@@ -79,3 +79,11 @@ Earned increases to a companion’s trust and lasting desire for the player use 
 During service and last call, adult staff with the game's exhibitionist or public thrill seeker trait, or high exhibition affinity, can work naked in the taproom and kitchen. The wardrobe remembers their previous clothing adjustments and restores them when the shift ends or they leave work, once any active encounter finishes. Safe mode disables both features.
 
 Under **End of shift**, choose **Close for an after-party** or, after locking the doors, **After-hours party**. Your companion and at least two interested adult male patrons must be free in the taproom. Familiar regulars who are comfortable sharing are more likely to agree. The group uses the existing interaction controls and accepts up to four patrons if there are available positions. An invitation uses the night's attempt even if declined. A refusal leaves the doors as they were. Ordinary closing is unchanged.
+
+## Adults-Only Tavern Night
+
+During prep, select **Adults-Only Tavern Night** beside **Open Early**. Both adult employees are evaluated separately. Hosts need the game's exhibitionism condition, at least 65 effective openness and 25 energy, and no privacy restriction or distress. Safe mode disables the event. Each host can step down independently under **End of shift**. They also step down if they no longer qualify. When the last host stops, ordinary service resumes.
+
+Each paying guest spends 10 coins from their wallet, recorded under **admissions** once per name that night. Returning through the door is free. Couples need to qualify together. Special visitors and room tenants follow their normal rules outside the door queue. The cover pays for entry only. While a host is on the floor, eligible flirting, offers, approaches and group joins receive twice their usual weight or chance. Normal willingness checks and refusals still apply.
+
+The fourth paid admission adds two notoriety points and one permanent level of following, up to five levels. Event arrival rates start at 125% and rise by 10 percentage points per level, up to 175%. Regulars also have better odds of being selected. The usual room capacity still applies.

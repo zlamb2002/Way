@@ -10,7 +10,7 @@ function bareShift(state,person) {
 }
 
 function shiftDress(state) {
-  let next=state;
+  let next=updateNight(state);
   for (const id of [Xe,"tavern_second"]) {
     const person=next.characters[id];
     if (!person) continue;

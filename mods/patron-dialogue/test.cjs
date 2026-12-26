@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require("fs").readFileSync(require("path").resolve(__dirname,"../..",file),"utf8").replace("function Bt(e,t,n){",
-     'window.test={shiftDress,yd,partyGuests,C6e,addStaff,Rt,Tn,zo,Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={rU,nightDraw,nightBoost,shiftDress,yd,partyGuests,C6e,addStaff,Rt,Tn,zo,Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -348,6 +348,42 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
      check(__ww.getState().loadFromSlot(2)&&K(__ww.getState().state)?.joinedPatronIds.length===1,"party save");
      const minute=Uk(booked,{type:"wait",minutes:1});
      check(minute.slot>booked.slot&&K(minute)?.joinedPatronIds?.length,"group tick "+JSON.stringify(minute.log.slice(-2)));
+     const prep={...game,customers:[],phase:"prep",slot:840,characters:{...game.characters,[id]:w(eager)}};
+     const {rU,nightDraw,nightBoost}=test;
+     const open=g=>Uk(g,{type:"open_tavern",adultsOnly:true});
+     const regular=Uk(prep,{type:"open_tavern"});
+     check(!regular.adultsNight&&nightDraw(regular)===1,"regular opening");
+     const opened=open(prep);
+     check(opened.phase==="service"&&opened.adultsNight?.hosts.includes(id),"adults opening");
+     const admit=(g,c)=>rU(g,c,undefined,"A visitor arrives.",false);
+     const visitor={...guests[0],walletGold:24};
+     check(!admit(opened,{...visitor,walletGold:9}).customers.length,"cover required");
+     check(!admit(opened,{...visitor,age:17}).customers.length,"age gate");
+     const seated=admit(opened,visitor);
+     check(seated.customers[0].walletGold===14&&seated.economy.gold===opened.economy.gold+10&&
+       seated.incomeBreakdownToday.admissions===10&&seated.goldEarnedToday===opened.goldEarnedToday+10,"admission income");
+     check(nightBoost(is(seated,id,"taproom"),visitor)>1&&nightDraw(seated)>1,"night activity");
+     __ww.setState({state:seated});
+     __ww.getState().saveToSlot(2);
+     check(__ww.getState().loadFromSlot(2),"night save");
+     const repeat=admit({...__ww.getState().state,customers:[]},visitor);
+     check(repeat.incomeBreakdownToday.admissions===10&&repeat.customers[0].walletGold===24,"no double cover");
+     let busy=seated;
+     for(const name of ["Jasper","Arthur","Will","Tom"]) busy=admit(busy,{...visitor,name,id:name});
+     check(busy.nightFollowing===1&&busy.tavernReputation.notoriety===92&&nightDraw(busy)>nightDraw(seated),"crowd progression");
+     check(!Uk(busy,{type:"lock_doors"}).adultsNight,"close event");
+     const pair=test.addStaff(prep,{id:test.zo.find(a=>a.id!==w(prep).archetypeId).id,role:"employee"});
+     const second=pair.characters.tavern_second;
+     const duo=open({...pair,characters:{...pair.characters,tavern_second:{...second,latentTraits:combined,
+       stats:{...second.stats,energy:90},attributes:{...second.attributes,openness:95}}}});
+     check(duo.adultsNight.hosts.length===2,"two hosts");
+     const solo=Uk(duo,{type:"finish_hosting",id});
+     check(solo.adultsNight?.hosts.join()==="tavern_second","one steps down");
+     check(!shiftDress({...solo,characters:{...solo.characters,tavern_second:{...solo.characters.tavern_second,stats:{...second.stats,energy:20}}}}).adultsNight,"exhausted host");
+     dt.getState().set({sfwMode:true});
+     check(!open(prep).adultsNight&&!shiftDress(seated).adultsNight,"safe mode night");
+     dt.getState().set({sfwMode:false});
+     window.nightPrep=prep;
      window.partySample=game;
    }
    check([.3,.8,1.1,1.6,1.9].every((x,i)=>initiativeProfile(w(withTraits(x))).level===i),"control tiers");
@@ -567,6 +603,12 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.getByRole("button",{name:/Stop now/i}).first().click();
  await page.waitForFunction(()=>!__ww.getState().state.activeScene?.sex);
  await page.waitForTimeout(300);
+ await page.evaluate(()=>__ww.setState({state:window.nightPrep}));
+ await page.waitForTimeout(700);
+ await page.getByRole("button",{name:/Adults-Only Tavern Night/i}).first().click();
+ await page.waitForFunction(()=>__ww.getState().state.adultsNight?.hosts.length===1);
+ await page.getByRole("button",{name:/finish hosting/i}).first().click();
+ await page.waitForFunction(()=>!__ww.getState().state.adultsNight);
  await page.evaluate(()=>__ww.setState({state:window.partySample}));
  await page.waitForTimeout(700);
  const button=page.getByRole("button",{name:/Close for an after-party/i}).first();

@@ -1532,6 +1532,8 @@ export interface WorldSetting {
 }
 export interface GameState {
 	partyNight?: number;
+	adultsNight?: { day: number; hosts: string[]; paid: string[] };
+	nightFollowing?: number;
 	slot: number;
 	phase: GamePhase;
 	day: number;
@@ -2846,7 +2848,7 @@ export interface LeavingState {
 	leavingOnDay: number;
 	startedDay: number;
 }
-export type IncomeCategory = "service" | "tips" | "paid_offers" | "room_rent" | "bathhouse" | "back_room" | "errands" | "shelf" | "situations" | "dares" | "scenarios" | "other";
+export type IncomeCategory = "admissions" | "service" | "tips" | "paid_offers" | "room_rent" | "bathhouse" | "back_room" | "errands" | "shelf" | "situations" | "dares" | "scenarios" | "other";
 export type TipShare = "none" | "quarter" | "half" | "all";
 export interface Supplies {
 	food: number;
@@ -2960,6 +2962,10 @@ export type PlayerAction = {
 	amount: number;
 } | {
 	type: "open_tavern";
+	adultsOnly?: boolean;
+} | {
+	type: "finish_hosting";
+	id: string;
 } | {
 	type: "end_day";
 } | {

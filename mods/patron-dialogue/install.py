@@ -16,6 +16,19 @@ HOOKS = [
     ('u.jsx(Ui,{children:"End of shift"}),(t==="service"', 'u.jsx(Ui,{children:"End of shift"}),u.jsx(PartyButton,{dispatch:e}),(t==="service"'),
     ('L.id==="take_to_back"&&(t.backRoomProposedThisInteraction||!nE(e,t))',
      'L.id==="take_to_back"&&(t.backRoomProposedThisInteraction||prefersFloor(e,t)||!nE(e,t))'),
+    ('case"open_tavern":return PIn(e);','case"open_tavern":return t.adultsOnly?openAdultsNight(e):PIn(e);case"finish_hosting":return updateNight(e,t.id);'),
+    ('u.jsx(Ui,{children:"When ready"}),u.jsx(Et,{label:"Open Early"', 'u.jsx(Ui,{children:"When ready"}),u.jsx(AdultsNightControls,{dispatch:e}),u.jsx(Et,{label:"Open Early"'),
+    ('u.jsx(Ui,{children:"End of shift"})','u.jsx(AdultsNightControls,{dispatch:e}),u.jsx(Ui,{children:"End of shift"})'),
+    ('$mt={service:"service"', '$mt={admissions:"admissions",service:"service"'),
+    ('(t.playerPresent?oyn(n):1)*fht(n),s=lOt','(t.playerPresent?oyn(n):1)*fht(n)*nightDraw(n),s=lOt'),
+    ('Math.random()<But((o==null?void 0:o.renown)??50)', 'Math.random()<But((o==null?void 0:o.renown)??50)/nightDraw(s)'),
+    ('function rU(e,t,n,o,s){if(!s)return Jn(Zi(e,t,"taproom"),','function rU(e,t,n,o,s){if(!nightAdmits(e,t))return oU(e,[t]);if(!s)return Jn(nightSeat(e,t),'),
+    ('a=Ly(Zi(r.state,t,"taproom"),"taproom",r.clause','a=Ly(nightSeat(r.state,t),"taproom",r.clause'),
+    ('if(i.people.some(h=>NBe(e,h,','if(i.people.some(h=>!nightAdmits(e,h)||NBe(e,h,'),
+    ('for(const h of i.people.map(Xct))l=Qct(Zi(l,h,"taproom"),h)', 'for(const h of i.people.map(Xct))l=Qct(nightSeat(l,h),h)'),
+    ('type:"flirt",weight:15*_hn(e,t)','type:"flirt",weight:15*_hn(e,t)*nightBoost(e,t)'),
+    ('type:"patron_offer",weight:ndn(e,t)','type:"patron_offer",weight:ndn(e,t)*nightBoost(e,t)'),
+    ('const b=(y6t+m*.0012)*PL(e,d,','const b=(y6t+m*.0012)*nightBoost(e,d)*PL(e,d,'),
     # Only earned positive deltas. Preserve the native curves and raw overrides.
     ('n=ss(n,e.relationship.trust)', 'n=ss(companionGain(n),e.relationship.trust)'),
     ('const h=wo(w(e));if(t=t>0?ss(t,h):qi(t,h)', 'const h=wo(w(e));if(t=t>0?ss(companionGain(t),h):qi(t,h)'),
@@ -149,7 +162,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js', 'collector.js', 'after-hours.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js', 'collector.js', 'after-hours.js', 'adults-night.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')
