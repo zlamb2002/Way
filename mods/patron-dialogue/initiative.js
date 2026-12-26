@@ -59,7 +59,11 @@ function guestTurn(state) {
 }
 
 function willingCompany(state,wife,guest) {
-  return socialWife(state,wife) && initiativeGuest(state,wife,guest) && !guest.kinFemale &&
+  return socialWife(state,wife) && comfortableCompany(state,wife,guest);
+}
+
+function comfortableCompany(state,wife,guest) {
+  return initiativeGuest(state,wife,guest) && !guest.kinFemale &&
     !guest.isCollector && !guest.husband && !tw(guest) && !state.rescuePending &&
     !["angry","annoyed"].includes(guest.mood) && guest.forceDecidedTonight!=="trouble" &&
     ["interested","flirt_curious"].includes(guest.intent) && uf(wife)<70 &&
@@ -108,7 +112,11 @@ function takeInitiative(state,guest) {
 }
 
 function enjoyedMeeting(state,scene,guest,end) {
-  return socialWife(state,w(state)) && initiativeGuest(state,w(state),guest) &&
+  return socialWife(state,w(state)) && goodMeeting(state,scene,guest,end);
+}
+
+function goodMeeting(state,scene,guest,end) {
+  return initiativeGuest(state,w(state),guest) &&
     ["patron_climax","patron_satisfied","patron_satisfied_chat"].includes(end) &&
     !scene.wasPressuredIntoStage && !scene.hasBeenRefused && !scene.pretextOblivious &&
     scene.coercedSinceSlot==null && !(scene.pressureLevel>0) && !state.rescuePending &&

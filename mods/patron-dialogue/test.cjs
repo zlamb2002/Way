@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={C6e,addStaff,Rt,Tn,zo,Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -200,10 +200,26 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
      const floorGame={...crowd,customers:[guest,witness],tavern:{...crowd.tavern,backRoomReady:true}};
      const evening=g=>({...floorGame,slot:g.slot+1440,day:(g.day??1)+1,characters:g.characters});
      const settleFloor=g=>Bt({...g,activeScene:{patron:or(encounter,"flirting")},pendingEvent:null},"patron_satisfied",{playerWitnessed:true});
+     const canMove=g=>test.C6e(g,K(g)).eligible.some(item=>item.def.id==="take_to_back");
+     check(prefersFloor(floorGame,K(floorGame))&&!canMove(floorGame),"outgoing first shift");
+     const reserved=g=>({...g,characters:{...g.characters,[id]:{...w(g),latentTraits:[],
+       affinities:{...w(g).affinities,exhibition:0},attributes:{...w(g).attributes,openness:40,confidence:40}}}});
+     const regular={...floorGame,customers:[{...guest,tacticStyle:"smooth_charmer",walletGold:60,
+       answersTonight:{"patron:Robin":{byCategory:{touch_breasts:{lastNight:test.je(floorGame.slot)-1,lastAnswer:"yes",recent:["yes"]}}}}},witness]};
+     check(canMove(reserved(regular))&&!canMove(regular),"back room tactic respects floor preference");
+     check(!prefersFloor(reserved(floorGame),encounter),"reserved first shift");
+     check(!prefersFloor({...floorGame,customers:[guest]},encounter),"no audience");
+     check(!prefersFloor(floorGame,{...encounter,deal:{}})&&!prefersFloor(floorGame,{...encounter,hasBeenRefused:true}),"private terms or refusal");
+     const two=test.addStaff(floorGame,{id:test.zo.find(a=>a.id!==w(floorGame).archetypeId).id,role:"employee"});
+     const sid="tavern_second",helper=two.characters[sid];
+     const working={...two,activeScene:{patron:{...encounter,characterId:sid}},
+       characters:{...two.characters,[sid]:{...helper,attributes:{...helper.attributes,openness:90,confidence:90}}}};
+     check(test.Tn(working,sid,g=>prefersFloor(g,K(g))&&!canMove(g)),"second companion floor preference");
      const first=settleFloor(floorGame);
      check(mem(first).floorNights===1,"first witnessed evening "+JSON.stringify(mem(first)));
      check(mem(settleFloor(first)).floorNights===1,"once per evening");
      const second=settleFloor(evening(first)), third=settleFloor(evening(second)), fourth=settleFloor(evening(third));
+     check(prefersFloor(reserved(evening(second)),encounter),"preference after two shifts");
      check(mem(fourth).floorNights===4,"four evenings");
      const mature=evening(fourth);
      check(test.approachWeight({...mature,activeScene:{}})>test.approachWeight({...floorGame,activeScene:{}}),"more public approaches");

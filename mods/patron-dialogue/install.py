@@ -5,6 +5,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('L.id==="take_to_back"&&(t.backRoomProposedThisInteraction||!nE(e,t))',
+     'L.id==="take_to_back"&&(t.backRoomProposedThisInteraction||prefersFloor(e,t)||!nE(e,t))'),
     # Only earned positive deltas. Preserve the native curves and raw overrides.
     ('n=ss(n,e.relationship.trust)', 'n=ss(companionGain(n),e.relationship.trust)'),
     ('const h=wo(w(e));if(t=t>0?ss(t,h):qi(t,h)', 'const h=wo(w(e));if(t=t>0?ss(companionGain(t),h):qi(t,h)'),

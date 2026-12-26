@@ -58,9 +58,9 @@ A mutual flirt can lead to a date on a later shift. A returned kiss can lead to 
 
 ## Taproom preference
 
-A dominant adult wife can get used to attention during service. Each shift counts once if a comfortable interaction reaches flirting or beyond, ends well and has at least one other adult patron watching in the taproom. The player alone does not count. The game saves progress per spouse and starts older saves at zero.
+Either adult companion can prefer the taproom from the first shift with Openness of at least 65 and Confidence of at least 55, or an existing exhibition preference. A dominant wife can also develop the preference over time. One successful shift lowers her Openness requirement to 50. After two she generally prefers to stay on the floor.
 
-After two qualifying shifts, Openness of 60 or an existing exhibition preference can make her choose the floor over an ordinary invitation to move somewhere private. After four she generally prefers the taproom, with more public approaches, less audience pressure and new remarks. The game still tracks real witnesses, reputation and gossip. Guests interested in her company receive more chances to notice her between encounters.
+Each shift counts once if a comfortable interaction reaches flirting or beyond, ends well and has at least one other adult patron watching in the taproom. The game saves progress separately for each companion. As attention becomes familiar, the audience weighs less in her decisions and interested patrons are more likely to approach. The game still tracks witnesses, reputation and gossip.
 
 A discretion agreement, distress, coercion, a prior refusal, rescue, a paid deal or an existing private scene excludes the new public preference. Choosing a location does not grant permission for an act or automatically add onlookers to the encounter. The regular willingness and interruption checks still apply.
 

@@ -1,15 +1,24 @@
-// Familiarity with an audience belongs to this spouse, not the building.
+// Familiarity with an audience belongs to this companion, not the building.
 // The player and the current participants don't count as onlookers.
+// Only the two resident companions get this location preference. Other
+// companions need a strong existing preference or both social traits.
+function outgoingOnFloor(person) {
+  const traits=Y(person);
+  return wf(person) || (traits.openness>=65 && traits.confidence>=55);
+}
+
 function floorAudience(state,wife,guest) {
   if (!E3(state) || dt.getState().sfwMode || !guest || guest.kinPersonId ||
-      guest.sex==="f" || wlt(wife) || ue(state,wife.id)!=="taproom" ||
-      ue(state,guest.id)!=="taproom" || !willingCompany(state,wife,guest)) return [];
+      guest.sex==="f" || ![Xe,staffId].includes(wife.id) ||
+      !(cY(state,wife.id)>=18 && OK(state,st)>=18) ||
+      !(independentWife(state,wife.id) || outgoingOnFloor(wife)) || wlt(wife) || ue(state,wife.id)!=="taproom" ||
+      ue(state,guest.id)!=="taproom" || !comfortableCompany(state,wife,guest)) return [];
   return Xs(state,guest.id,"taproom").filter(p=>socialGuest(state,p) && vi(state,p));
 }
 
 function floorLevel(wife) {
   const nights=taproomMemory(wife).floorNights??0;
-  return nights>=4?3:nights>=2?2:1;
+  return nights>=2?3:nights>=1?2:1;
 }
 
 function comfortableOnFloor(state,scene,wife) {
@@ -28,7 +37,7 @@ function floorVisibility(state,opts,wife,penalty) {
   if (!penalty || !scene || opts.activeCustomerId!==scene.customerId ||
       (opts.room && opts.room!=="taproom") || opts.otherWitnesses===0 ||
       !comfortableOnFloor(state,scene,wife)) return penalty;
-  const base=[1,.72,.37,.08][floorLevel(wife)];
+  const base=[1,.40,.18,.05][floorLevel(wife)];
   const {show}=initiativeProfile(wife);
   const ease=show*.07+Math.max(0,wife.affinities?.exhibition??0)*.05;
   return penalty*Math.max(.025,base-ease);
@@ -38,7 +47,8 @@ function prefersFloor(state,scene) {
   const wife=_e(state);
   if (!comfortableOnFloor(state,scene,wife)) return false;
   const level=floorLevel(wife);
-  return level===3 || (level===2 && (wf(wife)||Y(wife).openness>=60));
+  return level===3 || outgoingOnFloor(wife) ||
+    (level===2 && Y(wife).openness>=50);
 }
 
 // An invitation to change rooms is not an agreement to go further.
@@ -59,7 +69,7 @@ function rememberFloor(state,scene,guest,room) {
   if (memory.floorNight===night || (memory.floorNights??0)>=4 ||
       last?.createdAtSlot!==state.slot || last.patronName!==guest.name ||
       ee.indexOf(last.maxStage)<ee.indexOf("flirting") ||
-      !enjoyedMeeting(state,scene,guest,last.endReason) ||
+      !goodMeeting(state,scene,guest,last.endReason) ||
       !floorAudience(state,wife,guest).length) return state;
   const floorNights=(memory.floorNights??0)+1;
   const next=saveTaproom(state,wife,{floorNights,floorNight:night});
