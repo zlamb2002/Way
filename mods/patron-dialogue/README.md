@@ -18,7 +18,7 @@ A dominant spouse can decline an interruption. The usual patron panel gives the 
 
 A witnessed encounter remembers whether the player objected, what she asked him to do and how he answered. If she brings it up later, she can tease him about that particular order. The usual conversation timing and reply mechanics still apply.
 
-She can ask the player to clean the taproom, or to give her space when there is no cleaning to do. Complying raises trust and mood by one, lowers resentment by one and nudges her control affinity through the normal growth function. Cleaning uses the normal timed job. Disagreeing lowers mood by two and increases resentment by one or two. Ignoring her costs one mood and adds one resentment. Neither forces the meeting to end.
+She can ask the player to clean the taproom, or to give her space when there is no cleaning to do. Complying raises trust and adds one mood, lowers resentment by one and nudges her control affinity through the normal growth function. Cleaning uses the normal timed job. Disagreeing lowers mood by two and increases resentment by one or two. Ignoring her costs one mood and adds one resentment. Neither forces the meeting to end.
 
 The wife remembers the last reply, patron, day, and consecutive agreements in her relationship state. Confidence, control and repeated compliance make her firmer. Openness and loyalty affect whether she speaks publicly. Firm spouses may initiate an order once per shift while the player works the floor. Answering a second time during the same meeting cannot change stats again. The taunt setting controls wording independently of her decisions.
 
@@ -69,3 +69,7 @@ A discretion agreement, distress, coercion, a prior refusal, rescue, a paid deal
 After you spend at least one active minute with an adult male regular in a private scene and leave, word reaches the collector. A kiss, a pause or an immediate exit will not trigger this. Earlier saves start without the rumor.
 
 At a regular debt visit, choose **Hear him out**. If the back room is available, he asks for a private encounter with you. The quote uses his usual minimum payment, capped at your outstanding balance. You can counter or pay in coin as usual. Stopping early leaves the debt unchanged. Completing the encounter records the credit in his ledger without taking money from the till. Safe mode disables this demand.
+
+## Trust and Desire for you
+
+Earned increases to a companion’s trust and lasting desire for the player use three times the normal gain before diminishing returns. Each companion keeps her own scores. Temporary feelings can still affect the displayed desire level. Starting values, saved scores, penalties, decay and patron familiarity keep their original rules.

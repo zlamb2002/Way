@@ -150,3 +150,8 @@ function independentFlirtLine(state, event, outcome) {
   if (outcome === "laughed_off") return name + ' laughs. “That was your best line, ' + guest + '? Try again when you’ve thought of a better one.”';
   return name + ' cuts ' + guest + ' short. “I’m not interested.” She goes back to work.';
 }
+
+// Shared by the trust and persistent player-directed desire calculations.
+function companionGain(delta) {
+  return delta>0 ? delta*3 : delta;
+}

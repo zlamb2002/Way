@@ -9,7 +9,7 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
    const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+     'window.test={Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -22,6 +22,20 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    let state={...is(is(s,xe,"taproom"),id,"taproom"),phase:"service",pendingEvent:null};
    const patron={...Ku(state.slot,[],[],state.tavernReputation,state),name:"Robin",status:"drinking"};
    state=Zi(state,patron,"taproom");
+   {
+     const {Ou,Jv,wo,ss,qi,CSe}=test;
+     const sample={...state,characters:{...state.characters,[id]:{...w(state),latentTraits:[],feelings:[],
+       relationship:{...w(state).relationship,trust:50}}}};
+     const trust=g=>w(g).relationship.trust;
+     check(trust(Ou(sample,2))===50+ss(6,50),"trust gains");
+     check(trust(Ou(sample,-2))===50+qi(-2,50),"trust losses");
+     const warm=Jv(sample,4,"company:drawn");
+     check(wo(w(warm))===12&&wo(w(Jv(warm,1,"company:drawn")))===12+ss(3,12),"desire growth");
+     check(wo(w(Jv(sample,4,"__raw__test")))===4,"raw desire");
+     check(wo(w(Jv(warm,-2,"daily:neglect-fade")))===12+qi(-2,12),"desire decay");
+     check(trust(Ou(sample,100))===100&&wo(w(Jv(sample,100,"company:drawn")))===100,"relationship caps");
+     check(CSe(2).band==="acquaintance"&&CSe(4).band==="regular","native patron pace");
+   }
    const encounter=or({characterId:id,customerId:patron.id,customerName:patron.name,contact:{minutesAtAct:3,pleasure:{[patron.id]:40,[id]:50}},activity:"conversation",ticksElapsed:4,elenaComfort:80,patronBoldness:30,patronCharm:50,playerEncouragements:0,startedAtSlot:state.slot-4,stalled:0,playerEngaged:false,pressureLevel:0},"intimate");
    const {independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je}=window.test;
    const withTraits=(dominance,latentTraits=[])=>({

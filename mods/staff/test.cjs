@@ -9,7 +9,7 @@ async function checkBuild(browser, file) {
   // Expose engine functions in this test page only.
   const html = fs.readFileSync(path.resolve(__dirname,'../..',file),'utf8').replace(
     'const _Y=[{id:"spouse"',
-    'window.engine={WIn,Dkn,get s8e(){return s8e},is,qb,fo,el,ue,Pye,Qt,staffPay,staffMorning,addStaff,staffJobs,Uk,Rt,Tn,Ku,Zi,Zn,je,sw,An,Eq,zo,Vv,Q_,QSe,gr,jn,OK,cY,Xv,Nn,ur,Lqt,get dt(){return dt}};const _Y=[{id:"spouse"');
+    'window.engine={Ou,Jv,wo,WIn,Dkn,get s8e(){return s8e},is,qb,fo,el,ue,Pye,Qt,staffPay,staffMorning,addStaff,staffJobs,Uk,Rt,Tn,Ku,Zi,Zn,je,sw,An,Eq,zo,Vv,Q_,QSe,gr,jn,OK,cY,Xv,Nn,ur,Lqt,get dt(){return dt}};const _Y=[{id:"spouse"');
   await page.route('**/*',r=>r.request().resourceType()==='document'
     ? r.fulfill({body:html,contentType:'text/html'}) : r.abort());
   await page.goto('http://localhost/index.html');
@@ -37,6 +37,10 @@ async function checkBuild(browser, file) {
     const solo=engine.qb({wifeArchetypeId:ids[0]});
     check(addStaff(solo,{id:ids[0],role:"child"})===solo,"no duplicates");
     const hired=addStaff(solo,{id:ids[1],role:"employee"});
+    const neutral=Qt(hired,sid,c=>({...c,latentTraits:[],feelings:[],relationship:{...c.relationship,trust:0}}));
+    const changed=Rt(neutral,sid,s=>engine.Jv(engine.Ou(s,1),2,"company:drawn"));
+    check(changed.characters[sid].relationship.trust===3&&engine.wo(changed.characters[sid])===6,"second companion gains");
+    check(changed.characters[main].relationship.trust===neutral.characters[main].relationship.trust,"independent trust");
     check(staffPay(hired).economy.gold===solo.economy.gold-20,"wages");
     check(staffPay(state).economy.gold===state.economy.gold,"family");
     let work={...state,phase:"service",slot:1110,tavernCleanliness:20,readyFood:0};

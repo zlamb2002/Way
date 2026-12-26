@@ -5,6 +5,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    # Only earned positive deltas. Preserve the native curves and raw overrides.
+    ('n=ss(n,e.relationship.trust)', 'n=ss(companionGain(n),e.relationship.trust)'),
+    ('const h=wo(w(e));if(t=t>0?ss(t,h):qi(t,h)', 'const h=wo(w(e));if(t=t>0?ss(companionGain(t),h):qi(t,h)'),
     ('answer:XIt(t,n,o,r),readAtTime:', 'answer:XIt(t,n,o,r),dismissal:orderMemory(e,t,n),readAtTime:'),
     ('if(D2(t)&&r&&FZt(n,t)>=BZt)return"called_out"', 'if(D2(t)&&r&&FZt(n,t)>=BZt)return remembersOrder(e,t)?"wondered":"called_out"'),
     ('function JZt(e,t,n,o){const s=e.slot', 'function JZt(e,t,n,o){if(remembersOrder(e,t)&&["called_out","wondered","tested","told"].includes(n))return orderCallback(e,t);const s=e.slot'),
