@@ -8,8 +8,8 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',r=>{
    if(r.request().resourceType()!=='document') return r.abort();
-   const body=require('fs').readFileSync(require('path').resolve(__dirname,'../..',file),'utf8').replace('function Bt(e,t,n){',
-     'window.test={C6e,addStaff,Rt,Tn,zo,Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
+   const body=require("fs").readFileSync(require("path").resolve(__dirname,"../..",file),"utf8").replace("function Bt(e,t,n){",
+     'window.test={shiftDress,yd,partyGuests,C6e,addStaff,Rt,Tn,zo,Ou,Jv,wo,ss,qi,CSe,AHe,JZt,RHe,Lne,NS,I6e,Yo,il,Qe,ue,Pm,mn,prefersFloor,KV,Kin,floorAttention,roleHistory,Yvn,h2,EC,BRe,initiativeProfile,DL,assertiveApproach,KIN_SYNC,approachWeight,s4t,guestTurn,TWe,HSe,nRe,s3e,g7t,warmReception,AE,qpn,uIn,fIn,B9,tableTalk,taproomMemory,witnessedFlirt,je,qb,G0,npcSize,rememberSize,sizeLimited,sizeFeedback,prefersLarger,cY,$Le,wifeCallsAcrossBar,wifeHasFloor,ax,Ote,hWe,mYe,K,Ji,aH,Uk,independentWife,uV,kte,LL,C3t,CN,Rd,Thn,resolveOwnFlirt,qtn,Je,Bt,or,sw,patronTaunt,patronToneControl,dxn,is,Zu,w,Ku,Zi,get xe(){return xe},get dt(){return dt}};function Bt(e,t,n){');
    return r.fulfill({body,contentType:'text/html'});
  });
  await page.goto('http://localhost/index.html');
@@ -312,6 +312,44 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
    const bold=withTraits(1.5,combined);
    const eager={...willing,characters:{...bold.characters,[id]:{...w(bold),
      attributes:{...w(bold).attributes,openness:90,libido:90}}}};
+   {
+     const {shiftDress,yd,partyGuests}=test;
+     const shift=shiftDress(eager);
+     check(yd(w(shift))==="naked"&&w(shift).bareWork,"shift outfit");
+     check(shiftDress(shift)===shift,"no repeated outfit change");
+     check(yd(w(Uk(shift,{type:"lock_doors"})))===yd(w(eager)),"restore after shift");
+     const dressed={...eager,characters:{...eager.characters,[id]:{...w(eager),latentTraits:[],affinities:{exhibition:0}}}};
+     check(shiftDress(dressed)===dressed,"ordinary work clothes");
+     const guests=[companion,witness].map(c=>({...c,sex:"m",age:35,status:"drinking",intent:"interested",mood:"neutral",
+       isResident:false,cameWith:undefined,husband:undefined,stayTimer:80,personaTags:["young_bachelor"],
+       attributes:{...c.attributes,openness:100},charm:99,boldness:98,chemistry:80,tacticStyle:"transactional",arrivedAtSlot:1180}));
+     const game=Zi({...shift,slot:1320,patronRecords:guests.map(c=>({...c,visitCount:12,platonic:95,romantic:95,sexual:99,maxStageReached:"sex_patron"})),customers:[guests[0]],tavernReputation:{...shift.tavernReputation,notoriety:90},
+       characters:{...shift.characters,[id]:{...w(shift),stats:{...w(shift).stats,arousal:98,energy:90,mood:95},
+       attributes:{...w(shift).attributes,openness:100,confidence:100,libido:100,caution:0,loyalty:0,sexLove:0},
+       affinities:{...w(shift).affinities,exhibition:2,group:2}}}},guests[1],"taproom");
+     check(partyGuests(game).length===2,"party candidates "+partyGuests(game).length);
+     check(partyGuests({...game,rescuePending:{}}).length===0,"rescue");
+     check(partyGuests({...game,customers:guests.map(c=>({...c,age:17}))}).length===0,"adults only");
+     dt.getState().set({sfwMode:true});
+     check(!w(shiftDress(shift)).bareWork&&!partyGuests(game).length,"safe mode");
+     dt.getState().set({sfwMode:false});
+     const attempt=g=>Uk(g,{type:"after_party"});
+     const rand=Math.random;
+     Math.random=()=>.99999;
+     const declined=attempt({...game,tavernReputation:{...game.tavernReputation,notoriety:0}});
+     Math.random=rand;
+     check(declined.phase==="service"&&!K(declined)&&!partyGuests(declined).length,"decline leaves service open");
+     Math.random=()=>0;
+     const booked=attempt(game); Math.random=rand;
+     check(K(booked)?.afterParty&&K(booked).joinedPatronIds.length===1&&booked.phase==="closed","party "+JSON.stringify(booked.log.slice(-2)));
+     check(!partyGuests(booked).length,"no repeat");
+     __ww.setState({state:booked});
+     __ww.getState().saveToSlot(2);
+     check(__ww.getState().loadFromSlot(2)&&K(__ww.getState().state)?.joinedPatronIds.length===1,"party save");
+     const minute=Uk(booked,{type:"wait",minutes:1});
+     check(minute.slot>booked.slot&&K(minute)?.joinedPatronIds?.length,"group tick "+JSON.stringify(minute.log.slice(-2)));
+     window.partySample=game;
+   }
    check([.3,.8,1.1,1.6,1.9].every((x,i)=>initiativeProfile(w(withTraits(x))).level===i),"control tiers");
    check(approachWeight(eager)>approachWeight(willing)&&initiativeProfile(w(eager)).synergy===10,"traits reinforce");
    const grow=visit(eager,companion,{elenaInitiated:true});
@@ -529,6 +567,11 @@ for (const file of ["index.html","wayward-2026-12-21.html","site/index.html"]) {
  await page.getByRole("button",{name:/Stop now/i}).first().click();
  await page.waitForFunction(()=>!__ww.getState().state.activeScene?.sex);
  await page.waitForTimeout(300);
+ await page.evaluate(()=>__ww.setState({state:window.partySample}));
+ await page.waitForTimeout(700);
+ const button=page.getByRole("button",{name:/Close for an after-party/i}).first();
+ await button.waitFor({state:"visible",timeout:3500});
+ if(!await button.isEnabled())throw Error("party button unavailable");
  await page.evaluate(()=>__ww.setState({state:window.beforePartner}));
  await page.waitForTimeout(300);
  if(await page.getByText("Skip",{exact:true}).count())await page.getByText("Skip",{exact:true}).click();

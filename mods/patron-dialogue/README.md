@@ -73,3 +73,9 @@ At a regular debt visit, choose **Hear him out**. If the back room is available,
 ## Trust and Desire for you
 
 Earned increases to a companion’s trust and lasting desire for the player use three times the normal gain before diminishing returns. Each companion keeps her own scores. Temporary feelings can still affect the displayed desire level. Starting values, saved scores, penalties, decay and patron familiarity keep their original rules.
+
+## Work outfits and after-hours parties
+
+During service and last call, adult staff with the game's exhibitionist or public thrill seeker trait, or high exhibition affinity, can work naked in the taproom and kitchen. The wardrobe remembers their previous clothing adjustments and restores them when the shift ends or they leave work, once any active encounter finishes. Safe mode disables both features.
+
+Under **End of shift**, choose **Close for an after-party** or, after locking the doors, **After-hours party**. Your companion and at least two interested adult male patrons must be free in the taproom. Familiar regulars who are comfortable sharing are more likely to agree. The group uses the existing interaction controls and accepts up to four patrons if there are available positions. An invitation uses the night's attempt even if declined. A refusal leaves the doors as they were. Ordinary closing is unchanged.

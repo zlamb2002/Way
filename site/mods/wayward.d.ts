@@ -1064,6 +1064,7 @@ export interface WifeDay {
 	dailyState?: DailyState;
 }
 export interface WifeDress {
+	bareWork?: { outfit: WifeOutfit; clothes?: Clothes };
 	outfitFromHim?: true;
 	outfit: WifeOutfit;
 	outfitBeforeBath?: WifeOutfit;
@@ -1530,6 +1531,7 @@ export interface WorldSetting {
 	dials: Record<string, number>;
 }
 export interface GameState {
+	partyNight?: number;
 	slot: number;
 	phase: GamePhase;
 	day: number;
@@ -2514,6 +2516,7 @@ export interface ActiveBathhouseActivity {
 export type StageEntryWay = "ladder" | "self" | "lunge" | "override" | "opportunism" | "pretext" | "ask" | "act" | "handoff" | "road";
 export type LateralActKind = "cunnilingus" | "self_stroke";
 export interface ActivePatronInteraction {
+	afterParty?: boolean;
 	dismissal?: { tried: boolean; task: "clean" | "space"; answer: "obey" | "ignore" | "object" };
 	barOrderAnswered?: boolean;
 	kind?: "patron_led" | "solo" | "husband_led";
@@ -3061,6 +3064,8 @@ export type PlayerAction = {
 	type: "buy_bathhouse";
 } | {
 	type: "buy_room2_upgrade";
+} | {
+	type: "after_party";
 } | {
 	type: "lock_doors";
 } | {

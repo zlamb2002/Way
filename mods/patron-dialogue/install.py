@@ -5,6 +5,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 START, END = b"/*PATRON-DIALOGUE-BEGIN*/", b"/*PATRON-DIALOGUE-END*/"
 HOOKS = [
+    ('return t=m6t(t),t}', 'return t=m6t(t),shiftDress(t)}'),
+    ('o=LOe(o),o=ABe(o),o}', 'o=LOe(o),o=ABe(o),shiftDress(o)}'),
+    ('if(t.type==="lock_doors")return HIn(e);', 'if(t.type==="after_party")return afterParty(e);if(t.type==="lock_doors")return shiftDress(HIn(e));'),
+    ('function VSt(e){const t=w(e);', 'function VSt(e){const t=w(e);if(t.bareWork&&bareShift(e,t)&&IV(t))return "exhibitionist";'),
+    ('function OG(e){const t=K(e),n=Al();if(!t)return e;', 'function OG(e,invited=false){const t=K(e),n=Al();if(!t||t.afterParty&&!invited)return e;'),
+    ('if(_>y){n&&wt(e,"group-join-candidate-reject"', 'if(!invited&&_>y){n&&wt(e,"group-join-candidate-reject"'),
+    ('if(Wo(d.name,e.slot,"join",Math.random)>b)', 'if(!invited&&Wo(d.name,e.slot,"join",Math.random)>b)'),
+    ('if(J.outcome==="eager"||J.outcome==="hesitant"){x=z,I=Z', 'if(invited?J.outcome==="eager"&&!kp(J):J.outcome==="eager"||J.outcome==="hesitant"){x=z,I=Z'),
+    ('u.jsx(Ui,{children:"End of shift"}),(t==="service"', 'u.jsx(Ui,{children:"End of shift"}),u.jsx(PartyButton,{dispatch:e}),(t==="service"'),
     ('L.id==="take_to_back"&&(t.backRoomProposedThisInteraction||!nE(e,t))',
      'L.id==="take_to_back"&&(t.backRoomProposedThisInteraction||prefersFloor(e,t)||!nE(e,t))'),
     # Only earned positive deltas. Preserve the native curves and raw overrides.
@@ -140,7 +149,7 @@ HOOKS = [
 
 
 def patch(data):
-    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js', 'collector.js')) + END + b"\n"
+    block = START + b"\n" + b'\n'.join((HERE / name).read_bytes() for name in ('dialogue.js', 'authority.js', 'size.js', 'social.js', 'initiative.js', 'progression.js', 'roles.js', 'floor.js', 'partner-scene.js', 'collector.js', 'after-hours.js')) + END + b"\n"
     if START in data:
         if data.count(START) != 1 or data.count(END) != 1:
             raise ValueError('Unexpected dialogue markers')

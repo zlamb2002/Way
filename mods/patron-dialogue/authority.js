@@ -114,6 +114,7 @@ function answerWifeOrder(state, choice) {
 // Once per shift she can speak first after a floor action. Never displace
 // an active choice, urgent alert, ongoing job or the end of a scene.
 function wifeCallsAcrossBar(state, action) {
+  if (!E3(state)) state=shiftDress(state);
   const partner = K(state);
   if (!partner) return roleOffer(state,action);
   if (!["wait","greet","serve","take_order"].includes(action.type) ||
